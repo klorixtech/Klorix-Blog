@@ -360,7 +360,7 @@ export function ArticleDetailView({
 
           <div>
             <h2 className="font-serif text-lg font-bold text-[#0F1419] dark:text-white pb-3 border-b border-[#0F2942] dark:border-slate-700">
-              More from Clorix Blog
+              More from Klorix Blog
             </h2>
             <div className="divide-y divide-[#E2E6EC] dark:divide-[#222C3A]">
               {relatedArticles.slice(0, 5).map((item) => (

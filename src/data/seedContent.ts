@@ -8,23 +8,24 @@ import {
 } from '../types/blog';
 
 export const DEFAULT_BRANDING: SiteBranding = {
-  siteName: 'Clorix Blog',
-  tagline: 'U.S. & International News, Analysis & Video Briefings',
+  siteName: 'Klorix Blog',
+  agencyName: 'Klorix Tech',
+  tagline: 'U.S., Europe & Global News, Markets & Video Briefings',
   logoDataUrl: '',
   accentColor: '#0F2942',
-  twitterHandle: '@clorixblog',
+  twitterHandle: '@klorixblog',
   youtubeChannelUrl: 'https://www.youtube.com',
   contactEmail: 'klorixtech@gmail.com',
-  footerCopyright: '© 2026 Clorix Blog. Independent global newsroom serving readers across the United States.',
+  footerCopyright: '© 2026 Klorix Blog · A publication of Klorix Tech.',
 };
 
 export const DEFAULT_SEO: SeoSettings = {
-  metaTitle: 'Clorix Blog — U.S. & International News, Analysis & Video',
+  metaTitle: 'Klorix Blog — U.S., Europe & Global News, Markets & AI',
   metaDescription:
-    'Clorix Blog delivers independent U.S. and international breaking news, markets, technology, policy analysis, and daily video briefings for American readers.',
+    'Klorix Blog, by Klorix Tech, delivers independent U.S., UK, and European breaking news, markets, technology, AI, policy analysis, and daily video briefings.',
   metaKeywords:
-    'US news, international news, world affairs, Wall Street, business, tech and AI, Washington politics, science, Clorix Blog',
-  canonicalBaseUrl: 'https://clorixblog.vercel.app',
+    'US news, Europe news, UK news, Wall Street, global markets, tech and AI, business, Washington politics, finance, science, Klorix Blog, Klorix Tech',
+  canonicalBaseUrl: 'https://klorix-blog.vercel.app',
   googleSiteVerification: '',
   ogImageUrl: '',
   robotsIndex: true,
@@ -32,11 +33,17 @@ export const DEFAULT_SEO: SeoSettings = {
 
 export const DEFAULT_ADS: AdSettings = {
   adsEnabled: true,
+  network: 'adsterra',
   adsensePublisherId: '',
   headerSlotId: '',
   inArticleSlotId: '',
   sidebarSlotId: '',
   footerSlotId: '',
+  adsterraDirectLink: '',
+  adsterraHeaderBannerUrl: '',
+  adsterraInArticleBannerUrl: '',
+  adsterraSidebarBannerUrl: '',
+  adsterraFooterBannerUrl: '',
 };
 
 export const DEFAULT_AUTOMATION: AutomationSettings = {
@@ -77,7 +84,7 @@ Over the next quarter, market participants expect earnings clarity from major re
     pullQuote:
       'Sustained domestic capital expenditure is giving the U.S. economy an unusual cushion heading into the next monetary cycle.',
     category: 'Business',
-    author: 'Clorix Markets Desk',
+    author: 'Klorix Markets Desk',
     readTime: '5 min read',
     coverImage: '/src/assets/images/hero_us_economy_1798134244201.jpg',
     coverCaption: 'Lower Manhattan and the Financial District at dusk in New York City.',
@@ -85,7 +92,7 @@ Over the next quarter, market participants expect earnings clarity from major re
     status: 'published',
     isFeatured: true,
     isBreaking: true,
-    seoTitle: 'U.S. Markets Brace for Pivotal Rate Cycle | Clorix Blog',
+    seoTitle: 'U.S. Markets Brace for Pivotal Rate Cycle | Klorix Blog',
     seoDescription:
       'Institutional investors are rebalancing toward U.S. equities and Treasuries as American industrial spending reshapes global capital flows.',
     seoKeywords: 'US markets, Wall Street, Federal Reserve, Treasury yields, global economy',
@@ -114,7 +121,7 @@ Local municipalities are simultaneously drafting updated zoning standards coveri
     pullQuote:
       'Energy transmission and thermal engineering have become the defining bottlenecks of the next computing era.',
     category: 'Tech & AI',
-    author: 'Clorix Technology Desk',
+    author: 'Klorix Technology Desk',
     readTime: '4 min read',
     coverImage: '/src/assets/images/news_ai_data_center_1798134240682.jpg',
     coverCaption: 'Inside a high-density American cloud computing corridor engineered for thermal efficiency.',
@@ -122,7 +129,7 @@ Local municipalities are simultaneously drafting updated zoning standards coveri
     status: 'published',
     isFeatured: false,
     isBreaking: false,
-    seoTitle: 'Inside America’s Next-Gen AI Data Centers | Clorix Blog',
+    seoTitle: 'Inside America’s Next-Gen AI Data Centers | Klorix Blog',
     seoDescription:
       'How hyperscale operators in Virginia, Texas, and Ohio are tackling power demand with liquid cooling and direct clean-energy contracts.',
     seoKeywords: 'AI data centers, US power grid, cloud computing, tech news',
@@ -147,7 +154,7 @@ Committee hearings are scheduled to resume early next month, setting up an activ
     pullQuote:
       'Modernizing intermodal rail and port corridors remains a rare point of bipartisan urgency in Washington.',
     category: 'Politics',
-    author: 'Clorix Washington Bureau',
+    author: 'Klorix Washington Bureau',
     readTime: '4 min read',
     coverImage: '/src/assets/images/news_capitol_diplomacy_1798134241853.jpg',
     coverCaption: 'The United States Capitol in Washington, D.C. at sunrise.',
@@ -178,7 +185,7 @@ Retail importers heading into the new year report more predictable transit windo
     pullQuote:
       'Predictive scheduling across ships, rail yards, and customs agencies is quietly resetting global freight reliability.',
     category: 'World',
-    author: 'Clorix Global Desk',
+    author: 'Klorix Global Desk',
     readTime: '3 min read',
     coverImage: '/src/assets/images/news_global_shipping_1798134243364.jpg',
     coverCaption: 'Automated gantry cranes servicing container vessels at dawn.',
@@ -205,7 +212,7 @@ Grid operators credit the storage buildout with absorbing midday solar surplus a
     pullQuote:
       'Co-located storage is transforming intermittent desert sunshine into dependable evening grid capacity.',
     category: 'U.S. News',
-    author: 'Clorix National Desk',
+    author: 'Klorix National Desk',
     readTime: '4 min read',
     coverImage: '/src/assets/images/news_clean_energy_1798134242198.jpg',
     coverCaption: 'Utility-scale solar array and ridge wind turbines in the American Southwest.',
@@ -232,7 +239,7 @@ Researchers note that shrinking reagent costs and automated sample preparation p
     pullQuote:
       'Faster, lower-cost sequencing is shifting precision medicine from boutique trials into everyday clinical practice.',
     category: 'Science',
-    author: 'Clorix Science & Health Desk',
+    author: 'Klorix Science & Health Desk',
     readTime: '4 min read',
     coverImage: '/src/assets/images/news_science_lab_1798134242568.jpg',
     coverCaption: 'Researchers conducting genomic screening inside a modern U.S. biomedical lab.',
@@ -240,7 +247,7 @@ Researchers note that shrinking reagent costs and automated sample preparation p
     status: 'published',
     isFeatured: false,
     isBreaking: false,
-    seoTitle: 'U.S. Labs Accelerate Rapid Genomic Screening | Clorix Blog',
+    seoTitle: 'U.S. Labs Accelerate Rapid Genomic Screening | Klorix Blog',
     seoDescription:
       'Automated biomedical workflows are cutting genomic diagnostic turnaround times across leading American hospitals.',
     seoKeywords: 'science news, genomic screening, biotech, US health research',
@@ -259,7 +266,7 @@ export const INITIAL_VIDEOS: VideoBriefing[] = [
       'A concise visual briefing exploring Treasury yields, domestic industrial investment, and cross-border capital movement.',
     category: 'Business',
     duration: '10:34',
-    channelName: 'Clorix Video Desk',
+    channelName: 'Klorix Video Desk',
     publishedAt: '2026-12-24T10:00:00.000Z',
     views: 1840,
   },
@@ -271,7 +278,7 @@ export const INITIAL_VIDEOS: VideoBriefing[] = [
       'Field report examining how hyperscale data centers and clean energy grids are scaling together across America.',
     category: 'Tech & AI',
     duration: '08:12',
-    channelName: 'Clorix Video Desk',
+    channelName: 'Klorix Video Desk',
     publishedAt: '2026-12-23T15:30:00.000Z',
     views: 1290,
   },

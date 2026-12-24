@@ -1,7 +1,17 @@
 import { Menu, Moon, ShieldCheck, Sun, User as UserIcon } from 'lucide-react';
 import { useBlog } from '../context/BlogContext';
 
-export type AppView = 'news' | 'videos' | 'saved' | 'admin';
+export type AppView =
+  | 'news'
+  | 'videos'
+  | 'saved'
+  | 'about'
+  | 'editorial'
+  | 'contact'
+  | 'privacy'
+  | 'terms'
+  | 'cookies'
+  | 'admin';
 
 interface HeaderProps {
   activeView: AppView;
@@ -22,6 +32,8 @@ export function Header({
     { id: 'news', label: 'Headlines' },
     { id: 'videos', label: 'Videos' },
     { id: 'saved', label: 'Saved' },
+    { id: 'about', label: 'About' },
+    { id: 'contact', label: 'Contact' },
   ];
 
   return (
@@ -75,18 +87,20 @@ export function Header({
               </button>
             );
           })}
-          <button
-            type="button"
-            onClick={() => onNavigate('admin')}
-            className={`py-1 whitespace-nowrap shrink-0 transition-colors border-b-2 inline-flex items-center gap-1.5 ${
-              activeView === 'admin'
-                ? 'text-[#0F2942] dark:text-white border-[#B91C1C]'
-                : 'text-slate-600 dark:text-slate-400 border-transparent hover:text-[#0F2942] dark:hover:text-white'
-            }`}
-          >
-            <ShieldCheck className="w-4 h-4" />
-            Admin
-          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => onNavigate('admin')}
+              className={`py-1 whitespace-nowrap shrink-0 transition-colors border-b-2 inline-flex items-center gap-1.5 ${
+                activeView === 'admin'
+                  ? 'text-[#0F2942] dark:text-white border-[#B91C1C]'
+                  : 'text-slate-600 dark:text-slate-400 border-transparent hover:text-[#0F2942] dark:hover:text-white'
+              }`}
+            >
+              <ShieldCheck className="w-4 h-4" />
+              Admin
+            </button>
+          )}
           <button
             type="button"
             onClick={toggleDark}

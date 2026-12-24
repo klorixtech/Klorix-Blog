@@ -210,23 +210,23 @@ async function generateNewsArticle(params: z.infer<typeof generateSchema>) {
 
   const topicInstruction = params.topic
     ? `Focus specifically on: "${params.topic}".`
-    : `Choose the single most significant, high-interest recent development in ${params.category} relevant to American readers.`;
+    : `Choose the single most significant, high-interest recent development in ${params.category} relevant to readers in the United States, UK, Canada, and Europe.`;
 
-  const systemInstruction = `You are a senior editor and investigative journalist at Clorix Blog, an authoritative U.S. & international digital newsroom.
-Write strictly in crisp, objective, high-credibility American English tailored for U.S. readers.
+  const systemInstruction = `You are a senior editor and investigative journalist at Klorix Blog (published by Klorix Tech), an authoritative U.S., European, and global digital newsroom.
+Write strictly in crisp, objective, high-credibility English tailored for Tier-1 readers in the United States, UK, Canada, Australia, and Western Europe.
 Verify current facts using Google Search grounding before writing. Never fabricate quotes, statistics, or URLs.
 Return ONLY a valid JSON object (no markdown commentary outside JSON) with these exact string/array keys:
 {
-  "title": "Compelling broadsheet headline (55-85 chars, SEO-friendly)",
+  "title": "Compelling broadsheet headline (55-85 chars, high-intent US/Europe SEO friendly)",
   "excerpt": "Concise deck summarizing the key takeaway (130-160 chars, ideal for meta description)",
-  "content": "Multi-paragraph article (${wordTarget} words). Separate paragraphs with double newlines. Use '## Subheading' for 2-3 clear section breaks. Include factual context and U.S. impact.",
+  "content": "Multi-paragraph article (${wordTarget} words). Separate paragraphs with double newlines. Use '## Subheading' for 2-3 clear section breaks. Include factual context and U.S./European economic or policy impact.",
   "pullQuote": "One sharp analytical takeaway sentence (max 140 chars)",
-  "author": "Realistic staff desk name, e.g. Clorix Washington Desk or Clorix Global Markets Desk",
+  "author": "Realistic staff desk name, e.g. Klorix Washington Desk or Klorix Global Markets Desk",
   "readTime": "e.g. 5 min read",
   "tags": ["tag1", "tag2", "tag3", "tag4"],
   "seoTitle": "SEO title tag under 60 chars",
   "seoDescription": "Meta description 120-158 chars",
-  "seoKeywords": "comma, separated, high-intent, us, keywords"
+  "seoKeywords": "comma, separated, high-intent, us, europe, keywords"
 }`;
 
   const interaction = await ai.interactions.create({
@@ -268,7 +268,7 @@ Return ONLY a valid JSON object (no markdown commentary outside JSON) with these
   const excerpt = String(parsed.excerpt || '').trim().slice(0, 500);
   const content = String(parsed.content || '').trim();
   const pullQuote = String(parsed.pullQuote || '').trim().slice(0, 220);
-  const author = String(parsed.author || 'Clorix Editorial Desk').trim().slice(0, 80);
+  const author = String(parsed.author || 'Klorix Editorial Desk').trim().slice(0, 80);
   const readTime = String(parsed.readTime || '4 min read').trim().slice(0, 30);
   const tags = Array.isArray(parsed.tags)
     ? parsed.tags.map((t) => String(t).trim()).filter(Boolean).slice(0, 6)
@@ -411,7 +411,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Clorix Blog server listening on http://localhost:${PORT}`);
+    console.log(`Klorix Blog server listening on http://localhost:${PORT}`);
   });
 }
 

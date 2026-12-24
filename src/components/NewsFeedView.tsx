@@ -44,6 +44,7 @@ export function NewsFeedView({
   const {
     articles,
     videos,
+    branding,
     savedArticleIds,
     toggleBookmark,
     subscribeNewsletter,
@@ -120,30 +121,37 @@ export function NewsFeedView({
 
   return (
     <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      {/* Breaking Dispatch Strip */}
+      {/* Classic Broadsheet Edition Bar & Breaking Dispatch */}
       {!showSavedOnly && breakingArticle && (
-        <div className="mb-6 pb-4 border-b border-[#E2E6EC] dark:border-[#222C3A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="mb-6 border-y border-[#0F2942] dark:border-slate-600 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => onSelectArticle(breakingArticle)}
             className="text-left flex items-center gap-3 min-w-0 group"
           >
-            <span className="text-xs font-bold tracking-wider uppercase text-[#B91C1C] whitespace-nowrap shrink-0">
-              Latest Dispatch
+            <span className="text-[11px] font-bold tracking-widest uppercase text-[#B91C1C] whitespace-nowrap shrink-0">
+              Breaking Dispatch
             </span>
             <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">|</span>
-            <span className="text-sm font-medium text-[#0F1419] dark:text-slate-100 truncate group-hover:text-[#0F2942] dark:group-hover:text-blue-400">
+            <span className="text-sm font-serif font-semibold text-[#0F1419] dark:text-slate-100 truncate group-hover:text-[#0F2942] dark:group-hover:text-blue-400">
               {breakingArticle.title}
             </span>
             <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
           </button>
           <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
-            {new Date().toLocaleDateString('en-US', {
-              weekday: 'short',
-              month: 'short',
-              day: 'numeric',
-              year: 'numeric',
-            })} · U.S. Edition
+            NY{' '}
+            {new Date().toLocaleTimeString('en-US', {
+              timeZone: 'America/New_York',
+              hour: '2-digit',
+              minute: '2-digit',
+            })}{' '}
+            · LDN{' '}
+            {new Date().toLocaleTimeString('en-GB', {
+              timeZone: 'Europe/London',
+              hour: '2-digit',
+              minute: '2-digit',
+            })}{' '}
+            · {branding.agencyName || 'Klorix Tech'}
           </span>
         </div>
       )}

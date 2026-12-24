@@ -3,36 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clorix Blog — U.S. &amp; International News, Analysis &amp; Video</title>
+    <title>Klorix Blog — U.S., Europe &amp; Global News, Markets &amp; AI</title>
     <meta
       name="description"
-      content="Clorix Blog delivers independent U.S. and international breaking news, markets, technology, policy analysis, and daily video briefings for American readers."
+      content="Klorix Blog, by Klorix Tech, delivers independent U.S., UK, and European breaking news, markets, technology, AI, policy analysis, and daily video briefings."
     />
     <meta
       name="keywords"
-      content="US news, international news, world affairs, business, technology, AI, politics, science, Clorix Blog, video briefings"
+      content="US news, Europe news, UK news, Wall Street, global markets, tech and AI, business, policy, finance, science, Klorix Blog, Klorix Tech"
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="author" content="Clorix Blog Editorial Desk" />
+    <meta name="author" content="Klorix Blog Editorial Desk · Klorix Tech" />
     <meta name="theme-color" content="#0F2942" />
     <meta name="google-site-verification" content="" id="gsc-verification-meta" />
+
+    <!-- Tier-1 Regional Targeting (U.S., UK, Canada, Australia, Europe) -->
+    <link rel="alternate" hreflang="en-US" href="https://klorix-blog.vercel.app/" />
+    <link rel="alternate" hreflang="en-GB" href="https://klorix-blog.vercel.app/" />
+    <link rel="alternate" hreflang="en-CA" href="https://klorix-blog.vercel.app/" />
+    <link rel="alternate" hreflang="en-AU" href="https://klorix-blog.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://klorix-blog.vercel.app/" />
 
     <!-- OpenGraph Social Cards -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="Clorix Blog" />
-    <meta property="og:title" content="Clorix Blog — U.S. &amp; International News, Analysis &amp; Video" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:site_name" content="Klorix Blog" />
+    <meta property="og:title" content="Klorix Blog — U.S., Europe &amp; Global News, Markets &amp; AI" />
     <meta
       property="og:description"
-      content="Independent U.S. and international breaking news, markets, technology, policy analysis, and daily video briefings."
+      content="Independent U.S., UK, and European breaking news, markets, technology, AI, policy analysis, and daily video briefings by Klorix Tech."
     />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Clorix Blog — U.S. &amp; International News, Analysis &amp; Video" />
+    <meta name="twitter:title" content="Klorix Blog — U.S., Europe &amp; Global News, Markets &amp; AI" />
     <meta
       name="twitter:description"
-      content="Independent U.S. and international breaking news, markets, technology, policy analysis, and daily video briefings."
+      content="Independent U.S., UK, and European breaking news, markets, technology, AI, policy analysis, and daily video briefings by Klorix Tech."
     />
 
     <!-- Editorial Typography (Playfair Display + Plus Jakarta Sans + IBM Plex Mono) -->
@@ -44,13 +52,18 @@
     />
 
     <!-- Structured Data (JSON-LD NewsMediaOrganization) -->
-    <script type="application/ld+json" id="clorix-jsonld">
+    <script type="application/ld+json" id="klorix-jsonld">
       {
         "@context": "https://schema.org",
         "@type": "NewsMediaOrganization",
-        "name": "Clorix Blog",
-        "description": "Independent U.S. and international news, markets, technology, policy analysis, and daily video briefings.",
-        "sameAs": []
+        "name": "Klorix Blog",
+        "url": "https://klorix-blog.vercel.app",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Klorix Tech"
+        },
+        "areaServed": ["US", "GB", "CA", "AU", "DE", "NL", "CH", "FR", "EU"],
+        "description": "Independent U.S., UK, and European news, markets, technology, policy analysis, and daily video briefings."
       }
     </script>
   </head>

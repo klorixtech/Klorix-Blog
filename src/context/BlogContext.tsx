@@ -80,6 +80,7 @@ interface BlogContextValue {
   automation: AutomationSettings;
   analyticsEvents: AnalyticsEvent[];
   usersList: UserProfile[];
+  adminEmails: string[];
   subscribers: NewsletterSubscriber[];
   comments: ArticleComment[];
   savedArticleIds: string[];
@@ -108,11 +109,13 @@ interface BlogContextValue {
   trackPageView: (path: string, articleTitle?: string) => Promise<void>;
   refreshAdminData: () => Promise<void>;
   seedCloudContent: () => Promise<void>;
+  addAdminEmail: (email: string) => Promise<void>;
+  removeAdminEmail: (email: string) => Promise<void>;
 }
 
 const BlogContext = createContext<BlogContextValue | null>(null);
 
-const LS_PREFIX = 'clorix_blog_';
+const LS_PREFIX = 'klorix_blog_';
 
 function readLocal<T>(key: string, fallback: T): T {
   try {
@@ -144,6 +147,9 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
   const [automation, setAutomation] = useState<AutomationSettings>(() => readLocal('automation', DEFAULT_AUTOMATION));
   const [analyticsEvents, setAnalyticsEvents] = useState<AnalyticsEvent[]>(() => readLocal('analytics', []));
   const [usersList, setUsersList] = useState<UserProfile[]>([]);
+  const [adminEmails, setAdminEmails] = useState<string[]>(() =>
+    readLocal('admin_emails', [])
+  );
   const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>(() => readLocal('subscribers', []));
   const [comments, setComments] = useState<ArticleComment[]>([]);
   const [localBookmarks, setLocalBookmarks] = useState<string[]>(() => readLocal('bookmarks', []));
@@ -160,7 +166,11 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
   });
 
   const isAdmin = Boolean(
-    user && (isAdminEmail(user.email) || profile?.role === 'admin')
+    user && (
+      isAdminEmail(user.email) ||
+      profile?.role === 'admin' ||
+      (user.email && adminEmails.includes(user.email.toLowerCase()))
+    )
   );
 
   // Sync dark mode class on <html>
@@ -192,17 +202,36 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
           const ref = doc(db, 'users', currentUser.uid);
           const snap = await getDoc(ref);
           const now = new Date().toISOString();
+          const emailLower = (currentUser.email || '').toLowerCase();
+
+          // Check if this verified email was invited as an additional admin
+          let isInvitedAdmin = false;
+          if (emailLower && currentUser.emailVerified) {
+            try {
+              const inviteSnap = await getDoc(doc(db, 'admin_invites', emailLower));
+              isInvitedAdmin = inviteSnap.exists();
+            } catch {
+              isInvitedAdmin = false;
+            }
+          }
+
           if (snap.exists()) {
             const data = snap.data() as UserProfile;
-            setProfile(data);
-            await updateDoc(ref, { lastLoginAt: now }).catch(() => undefined);
+            const nextRole: 'admin' | 'reader' =
+              data.role === 'admin' || isInvitedAdmin ? 'admin' : 'reader';
+            const updated: UserProfile = { ...data, role: nextRole, lastLoginAt: now };
+            setProfile(updated);
+            await updateDoc(ref, {
+              lastLoginAt: now,
+              ...(nextRole !== data.role ? { role: nextRole } : {}),
+            }).catch(() => undefined);
           } else {
             const newProfile: UserProfile = {
               uid: currentUser.uid,
               email: currentUser.email || '',
               displayName: currentUser.displayName || (currentUser.email?.split('@')[0] || 'Reader'),
               ...(currentUser.photoURL ? { photoURL: currentUser.photoURL } : {}),
-              role: 'reader', // Matches security rule requirement; admin email check is enforced separately
+              role: isInvitedAdmin ? 'admin' : 'reader',
               savedArticleIds: [],
               createdAt: now,
               lastLoginAt: now,
@@ -236,11 +265,10 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
     let active = true;
     async function loadPublicData() {
       try {
-        const [siteSnap, seoSnap, adsSnap, autoSnap, postsSnap, videosSnap] = await Promise.all([
+        const [siteSnap, seoSnap, adsSnap, postsSnap, videosSnap] = await Promise.all([
           getDoc(doc(db, 'settings', 'site')),
           getDoc(doc(db, 'settings', 'seo')),
           getDoc(doc(db, 'settings', 'ads')),
-          getDoc(doc(db, 'settings', 'automation')),
           getDocs(
             query(
               collection(db, 'posts'),
@@ -268,11 +296,6 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
           const next = { ...DEFAULT_ADS, ...(adsSnap.data() as Partial<AdSettings>) };
           setAds(next);
           writeLocal('ads', next);
-        }
-        if (autoSnap.exists()) {
-          const next = { ...DEFAULT_AUTOMATION, ...(autoSnap.data() as Partial<AutomationSettings>) };
-          setAutomation(next);
-          writeLocal('automation', next);
         }
         if (!postsSnap.empty) {
           const loaded = postsSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Article, 'id'>) }));
@@ -306,11 +329,13 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
   const refreshAdminData = useCallback(async () => {
     if (!isAdmin) return;
     try {
-      const [allPostsSnap, eventsSnap, usersSnap, subsSnap] = await Promise.all([
+      const [allPostsSnap, eventsSnap, usersSnap, subsSnap, autoSnap, adminsSnap] = await Promise.all([
         getDocs(query(collection(db, 'posts'), orderBy('publishedAt', 'desc'), limit(100))),
         getDocs(query(collection(db, 'analytics_events'), orderBy('timestamp', 'desc'), limit(250))),
         getDocs(query(collection(db, 'users'), limit(100))),
         getDocs(query(collection(db, 'subscribers'), orderBy('subscribedAt', 'desc'), limit(100))),
+        getDoc(doc(db, 'settings', 'automation')),
+        getDoc(doc(db, 'settings', 'admins')),
       ]);
 
       if (!allPostsSnap.empty) {
@@ -322,6 +347,19 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
         const list = eventsSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<AnalyticsEvent, 'id'>) }));
         setAnalyticsEvents(list);
         writeLocal('analytics', list);
+      }
+      if (autoSnap.exists()) {
+        const nextAuto = { ...DEFAULT_AUTOMATION, ...(autoSnap.data() as Partial<AutomationSettings>) };
+        setAutomation(nextAuto);
+        writeLocal('automation', nextAuto);
+      }
+      if (adminsSnap.exists()) {
+        const rawList = (adminsSnap.data() as { emails?: string[] }).emails;
+        if (Array.isArray(rawList)) {
+          const cleaned = rawList.map((e) => e.toLowerCase().trim()).filter(Boolean);
+          setAdminEmails(cleaned);
+          writeLocal('admin_emails', cleaned);
+        }
       }
       setUsersList(usersSnap.docs.map((d) => ({ ...(d.data() as UserProfile), uid: d.id })));
       setSubscribers(subsSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<NewsletterSubscriber, 'id'>) })));
@@ -625,6 +663,54 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
     await refreshAdminData();
   };
 
+  const addAdminEmail = async (email: string) => {
+    if (!isAdmin) return;
+    const clean = email.trim().toLowerCase();
+    if (!clean || !clean.includes('@')) return;
+    const next = Array.from(new Set([...adminEmails, clean]));
+    setAdminEmails(next);
+    writeLocal('admin_emails', next);
+    try {
+      await setDoc(doc(db, 'admin_invites', clean), {
+        email: clean,
+        invitedBy: user?.email || '',
+        invitedAt: new Date().toISOString(),
+      });
+      await setDoc(doc(db, 'settings', 'admins'), { emails: next }, { merge: true });
+      const matchingUser = usersList.find((u) => u.email.toLowerCase() === clean);
+      if (matchingUser) {
+        await updateDoc(doc(db, 'users', matchingUser.uid), { role: 'admin' }).catch(() => undefined);
+        setUsersList((prev) =>
+          prev.map((u) => (u.uid === matchingUser.uid ? { ...u, role: 'admin' } : u))
+        );
+      }
+    } catch {
+      setCloudStatus('needs-rules');
+    }
+  };
+
+  const removeAdminEmail = async (email: string) => {
+    if (!isAdmin) return;
+    const clean = email.trim().toLowerCase();
+    if (isAdminEmail(clean)) return; // Protect primary owner email
+    const next = adminEmails.filter((e) => e !== clean);
+    setAdminEmails(next);
+    writeLocal('admin_emails', next);
+    try {
+      await deleteDoc(doc(db, 'admin_invites', clean));
+      await setDoc(doc(db, 'settings', 'admins'), { emails: next }, { merge: true });
+      const matchingUser = usersList.find((u) => u.email.toLowerCase() === clean);
+      if (matchingUser) {
+        await updateDoc(doc(db, 'users', matchingUser.uid), { role: 'reader' }).catch(() => undefined);
+        setUsersList((prev) =>
+          prev.map((u) => (u.uid === matchingUser.uid ? { ...u, role: 'reader' } : u))
+        );
+      }
+    } catch {
+      // ignore
+    }
+  };
+
   return (
     <BlogContext.Provider
       value={{
@@ -646,6 +732,7 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
         automation,
         analyticsEvents,
         usersList,
+        adminEmails,
         subscribers,
         comments,
         savedArticleIds,
@@ -670,6 +757,8 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
         trackPageView,
         refreshAdminData,
         seedCloudContent,
+        addAdminEmail,
+        removeAdminEmail,
       }}
     >
       {children}

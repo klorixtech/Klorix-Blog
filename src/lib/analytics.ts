@@ -2,7 +2,7 @@ import { AnalyticsEvent } from '../types/blog';
 
 export function getOrCreateSessionId(): string {
   try {
-    const key = 'clorix_session_id';
+    const key = 'klorix_session_id';
     let id = sessionStorage.getItem(key);
     if (!id) {
       id = `ses_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;

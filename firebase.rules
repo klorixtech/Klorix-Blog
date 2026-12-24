@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Clorix Blog — Hardened Firestore Security Rules (klorix-blog)
+// Klorix Blog (Klorix Tech) — Hardened Firestore Security Rules (klorix-blog)
 // Paste this entire file into Firebase Console -> Firestore Database -> Rules -> Publish.
 // Update the ADMIN_EMAILS list inside isAdmin() if you add more editors.
 
@@ -95,32 +95,56 @@ service cloud.firestore {
 
     // -------------------------------------------------------------------------
     // 3. Site Settings, Logo & SEO Metadata (/settings/{docId})
-    // Public read (for header logo, SEO tags, ad slots); Admin write.
+    // Public read for branding/seo/ads; Admin-only read for admins/automation.
     // -------------------------------------------------------------------------
     match /settings/{docId} {
-      allow read: if true;
+      allow read: if docId in ['site', 'seo', 'ads'] || isAdmin();
       allow create, update: if isAdmin()
-        && docId in ['site', 'seo', 'ads', 'automation'];
+        && docId in ['site', 'seo', 'ads', 'automation', 'admins'];
       allow delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3b. Dynamic Admin Invitations (/admin_invites/{email})
+    // Lets the primary owner authorize extra admin emails cleanly.
+    // -------------------------------------------------------------------------
+    match /admin_invites/{email} {
+      allow get: if isAdmin()
+        || (isSignedIn() && request.auth.token.email_verified == true && request.auth.token.email == email);
+      allow list, create, update, delete: if isAdmin();
     }
 
     // -------------------------------------------------------------------------
     // 4. User Profiles & Saved Bookmarks (/users/{userId})
     // Strictly private: owner or Admin can read; owner can update safe profile
-    // fields (never escalating their own role).
+    // fields (and claim role=='admin' ONLY if their verified email is in admin_invites).
     // -------------------------------------------------------------------------
     match /users/{userId} {
       allow read: if isOwner(userId) || isAdmin();
 
       allow create: if isOwner(userId)
-        && request.resource.data.role == 'reader'
-        && isValidString(request.resource.data.email, 5, 200);
+        && isValidString(request.resource.data.email, 5, 200)
+        && (
+          request.resource.data.role == 'reader'
+          || (
+            request.resource.data.role == 'admin'
+            && request.auth.token.email_verified == true
+            && exists(/databases/$(database)/documents/admin_invites/$(request.auth.token.email))
+          )
+        );
 
       allow update: if isAdmin()
         || (
           isOwner(userId)
-          && request.resource.data.role == resource.data.role
           && request.resource.data.email == resource.data.email
+          && (
+            request.resource.data.role == resource.data.role
+            || (
+              request.resource.data.role == 'admin'
+              && request.auth.token.email_verified == true
+              && exists(/databases/$(database)/documents/admin_invites/$(request.auth.token.email))
+            )
+          )
         );
 
       allow delete: if isOwner(userId) || isAdmin();

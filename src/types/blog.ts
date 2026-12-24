@@ -54,6 +54,7 @@ export interface VideoBriefing {
 
 export interface SiteBranding {
   siteName: string;
+  agencyName: string;
   tagline: string;
   logoDataUrl: string; // Uploaded data URL or external https URL
   accentColor: string;
@@ -75,11 +76,19 @@ export interface SeoSettings {
 
 export interface AdSettings {
   adsEnabled: boolean;
+  network: 'adsterra' | 'adsense' | 'both';
+  // Google AdSense
   adsensePublisherId: string;
   headerSlotId: string;
   inArticleSlotId: string;
   sidebarSlotId: string;
   footerSlotId: string;
+  // Adsterra (Direct/Smartlink + sandboxed HTTPS banner URLs)
+  adsterraDirectLink: string;
+  adsterraHeaderBannerUrl: string;
+  adsterraInArticleBannerUrl: string;
+  adsterraSidebarBannerUrl: string;
+  adsterraFooterBannerUrl: string;
 }
 
 export interface AutomationSettings {

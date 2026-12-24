@@ -67,7 +67,7 @@ export function applySeoMetadata(
   upsertCanonical(canonical);
 
   // Update JSON-LD Structured Data
-  const scriptEl = document.getElementById('clorix-jsonld');
+  const scriptEl = document.getElementById('klorix-jsonld');
   if (scriptEl) {
     const schema = article
       ? {
@@ -84,6 +84,10 @@ export function applySeoMetadata(
           publisher: {
             '@type': 'NewsMediaOrganization',
             name: branding.siteName,
+            parentOrganization: {
+              '@type': 'Organization',
+              name: branding.agencyName || 'Klorix Tech',
+            },
             ...(branding.logoDataUrl && /^https?:\/\//i.test(branding.logoDataUrl)
               ? { logo: { '@type': 'ImageObject', url: branding.logoDataUrl } }
               : {}),
@@ -97,6 +101,11 @@ export function applySeoMetadata(
           '@type': 'NewsMediaOrganization',
           name: branding.siteName,
           url: baseUrl,
+          parentOrganization: {
+            '@type': 'Organization',
+            name: branding.agencyName || 'Klorix Tech',
+          },
+          areaServed: ['US', 'GB', 'CA', 'AU', 'DE', 'NL', 'CH', 'FR', 'EU'],
           description: seo.metaDescription,
           sameAs: [branding.youtubeChannelUrl].filter(Boolean),
         };
@@ -105,7 +114,7 @@ export function applySeoMetadata(
 }
 
 export function generateSitemapXml(seo: SeoSettings, articles: Article[]): string {
-  const baseUrl = (seo.canonicalBaseUrl || 'https://clorixblog.vercel.app').replace(/\/$/, '');
+  const baseUrl = (seo.canonicalBaseUrl || 'https://klorix-blog.vercel.app').replace(/\/$/, '');
   const now = new Date().toISOString().split('T')[0];
 
   const staticUrls = [
@@ -117,7 +126,14 @@ export function generateSitemapXml(seo: SeoSettings, articles: Article[]): strin
     '/?category=Politics',
     '/?category=Science',
     '/?category=Health',
+    '/?category=Entertainment',
     '/?view=videos',
+    '/?view=about',
+    '/?view=editorial',
+    '/?view=contact',
+    '/?view=privacy',
+    '/?view=terms',
+    '/?view=cookies',
   ];
 
   const urlEntries = [

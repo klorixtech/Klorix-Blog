@@ -22,7 +22,7 @@ export function AdminVideosTab() {
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState<Exclude<NewsCategory, 'Top Stories'>>('World');
   const [duration, setDuration] = useState('08:00');
-  const [channelName, setChannelName] = useState('Clorix Video Desk');
+  const [channelName, setChannelName] = useState('Klorix Video Desk');
   const [error, setError] = useState<string | null>(null);
 
   const previewId = extractYouTubeId(urlInput);
@@ -38,10 +38,10 @@ export function AdminVideosTab() {
     await saveVideo({
       youtubeId: id,
       title: title.trim(),
-      description: description.trim() || 'Video dispatch from Clorix Blog.',
+      description: description.trim() || 'Video dispatch from Klorix Blog.',
       category,
       duration: duration.trim() || '06:00',
-      channelName: channelName.trim() || 'Clorix Video Desk',
+      channelName: channelName.trim() || 'Klorix Video Desk',
     });
     setUrlInput('');
     setTitle('');

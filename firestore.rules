@@ -63,22 +63,42 @@ service cloud.firestore {
     }
 
     match /settings/{docId} {
-      allow read: if true;
+      allow read: if docId in ['site', 'seo', 'ads'] || isAdmin();
       allow create, update: if isAdmin()
-        && docId in ['site', 'seo', 'ads', 'automation'];
+        && docId in ['site', 'seo', 'ads', 'automation', 'admins'];
       allow delete: if isAdmin();
+    }
+
+    match /admin_invites/{email} {
+      allow get: if isAdmin()
+        || (isSignedIn() && request.auth.token.email_verified == true && request.auth.token.email == email);
+      allow list, create, update, delete: if isAdmin();
     }
 
     match /users/{userId} {
       allow read: if isOwner(userId) || isAdmin();
       allow create: if isOwner(userId)
-        && request.resource.data.role == 'reader'
-        && isValidString(request.resource.data.email, 5, 200);
+        && isValidString(request.resource.data.email, 5, 200)
+        && (
+          request.resource.data.role == 'reader'
+          || (
+            request.resource.data.role == 'admin'
+            && request.auth.token.email_verified == true
+            && exists(/databases/$(database)/documents/admin_invites/$(request.auth.token.email))
+          )
+        );
       allow update: if isAdmin()
         || (
           isOwner(userId)
-          && request.resource.data.role == resource.data.role
           && request.resource.data.email == resource.data.email
+          && (
+            request.resource.data.role == resource.data.role
+            || (
+              request.resource.data.role == 'admin'
+              && request.auth.token.email_verified == true
+              && exists(/databases/$(database)/documents/admin_invites/$(request.auth.token.email))
+            )
+          )
         );
       allow delete: if isOwner(userId) || isAdmin();
     }

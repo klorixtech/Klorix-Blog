@@ -1,6 +1,6 @@
 {
-  "name": "Clorix Blog",
-  "description": "Independent U.S. & International News, Analysis, and Video Briefings.",
+  "name": "Klorix Blog",
+  "description": "Independent U.S., Europe & International News, Markets, AI, and Video Briefings by Klorix Tech.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

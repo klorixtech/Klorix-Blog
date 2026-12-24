@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Download, Upload } from 'lucide-react';
+import {
+  CheckCircle2,
+  Download,
+  Plus,
+  ShieldCheck,
+  Trash2,
+  Upload,
+} from 'lucide-react';
 import { useBlog } from '../../context/BlogContext';
+import { ADMIN_EMAIL } from '../../lib/firebase';
 import { generateSitemapXml } from '../../lib/seo';
 
 export function AdminBrandingTab() {
@@ -44,7 +52,7 @@ export function AdminBrandingTab() {
           Branding &amp; Logo Upload
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          Upload your Clorix Blog logo and update your publication identity across the header and footer.
+          Upload your Klorix Blog logo and update your Klorix Tech parent agency details.
         </p>
       </div>
 
@@ -87,7 +95,7 @@ export function AdminBrandingTab() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
-              Site Name
+              Publication Name
             </label>
             <input
               value={form.siteName}
@@ -96,6 +104,16 @@ export function AdminBrandingTab() {
             />
           </div>
           <div>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+              Parent Agency Name
+            </label>
+            <input
+              value={form.agencyName || 'Klorix Tech'}
+              onChange={(e) => setForm({ ...form, agencyName: e.target.value })}
+              className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md"
+            />
+          </div>
+          <div className="md:col-span-2">
             <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
               Tagline
             </label>
@@ -240,7 +258,7 @@ export function AdminSeoTab() {
             <input
               value={form.canonicalBaseUrl}
               onChange={(e) => setForm({ ...form, canonicalBaseUrl: e.target.value })}
-              placeholder="https://clorixblog.vercel.app"
+              placeholder="https://klorix-blog.vercel.app"
               className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md"
             />
           </div>
@@ -306,80 +324,183 @@ export function AdminAdsTab() {
     setTimeout(() => setSaved(false), 2500);
   };
 
+  const showAdsterra = form.network === 'adsterra' || form.network === 'both';
+  const showAdsense = form.network === 'adsense' || form.network === 'both';
+
   return (
     <form onSubmit={handleSave} className="space-y-6">
       <div>
         <h2 className="font-serif text-2xl font-bold text-[#0F1419] dark:text-white">
-          Monetization &amp; Ad Slots
+          Monetization · Adsterra &amp; Google AdSense
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          Connect your Google AdSense Publisher ID and slot numbers once your site is approved.
+          Run Adsterra immediately via Smartlinks or HTTPS banner embeds, and connect Google AdSense when approved.
         </p>
       </div>
 
-      <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-6 space-y-4">
-        <label className="flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-100 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={form.adsEnabled}
-            onChange={(e) => setForm({ ...form, adsEnabled: e.target.checked })}
-          />
-          Enable Ad Placement Containers
-        </label>
+      <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E6EC] dark:border-[#222C3A]">
+          <label className="flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-100 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={form.adsEnabled}
+              onChange={(e) => setForm({ ...form, adsEnabled: e.target.checked })}
+            />
+            Enable Ad Placements Across Site
+          </label>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="md:col-span-2">
-            <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
-              AdSense Publisher ID
-            </label>
-            <input
-              value={form.adsensePublisherId}
-              onChange={(e) => setForm({ ...form, adsensePublisherId: e.target.value })}
-              placeholder="ca-pub-XXXXXXXXXXXXXXXX"
-              className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
-              Header Leaderboard Slot ID
-            </label>
-            <input
-              value={form.headerSlotId}
-              onChange={(e) => setForm({ ...form, headerSlotId: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
-              In-Article Ad Slot ID
-            </label>
-            <input
-              value={form.inArticleSlotId}
-              onChange={(e) => setForm({ ...form, inArticleSlotId: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
-              Right Rail Sidebar Slot ID
-            </label>
-            <input
-              value={form.sidebarSlotId}
-              onChange={(e) => setForm({ ...form, sidebarSlotId: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
-              Footer Banner Slot ID
-            </label>
-            <input
-              value={form.footerSlotId}
-              onChange={(e) => setForm({ ...form, footerSlotId: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
-            />
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-md">
+            {(
+              [
+                { id: 'adsterra', label: 'Adsterra' },
+                { id: 'adsense', label: 'AdSense' },
+                { id: 'both', label: 'Both' },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setForm({ ...form, network: opt.id })}
+                className={`px-3 py-1.5 text-xs font-medium rounded transition-colors ${
+                  form.network === opt.id
+                    ? 'bg-white dark:bg-slate-900 text-[#0F2942] dark:text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
         </div>
+
+        {showAdsterra && (
+          <div className="space-y-4">
+            <h3 className="font-serif text-lg font-bold text-[#0F1419] dark:text-white">
+              Adsterra Units
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Paste your Adsterra <strong>Direct Link (Smartlink)</strong> or <strong>HTTPS Banner Embed URLs</strong>. Banner URLs load inside sandboxed iframes for safe performance. For full-page Popunder or Social Bar scripts, you can paste the script tag inside <code className="font-mono">index.html</code> right before pushing to GitHub &amp; Vercel.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="md:col-span-2">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  Adsterra Direct Link / Smartlink URL (https://...)
+                </label>
+                <input
+                  value={form.adsterraDirectLink || ''}
+                  onChange={(e) => setForm({ ...form, adsterraDirectLink: e.target.value })}
+                  placeholder="https://www.profitablegatecpm.com/..."
+                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  Header Banner URL (728×90 HTTPS)
+                </label>
+                <input
+                  value={form.adsterraHeaderBannerUrl || ''}
+                  onChange={(e) => setForm({ ...form, adsterraHeaderBannerUrl: e.target.value })}
+                  placeholder="https://..."
+                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  In-Article Banner URL (Native / HTTPS)
+                </label>
+                <input
+                  value={form.adsterraInArticleBannerUrl || ''}
+                  onChange={(e) => setForm({ ...form, adsterraInArticleBannerUrl: e.target.value })}
+                  placeholder="https://..."
+                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  Right Rail Sidebar Banner URL (300×250 HTTPS)
+                </label>
+                <input
+                  value={form.adsterraSidebarBannerUrl || ''}
+                  onChange={(e) => setForm({ ...form, adsterraSidebarBannerUrl: e.target.value })}
+                  placeholder="https://..."
+                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  Footer Banner URL (HTTPS)
+                </label>
+                <input
+                  value={form.adsterraFooterBannerUrl || ''}
+                  onChange={(e) => setForm({ ...form, adsterraFooterBannerUrl: e.target.value })}
+                  placeholder="https://..."
+                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {showAdsense && (
+          <div className={`space-y-4 ${showAdsterra ? 'pt-5 border-t border-[#E2E6EC] dark:border-[#222C3A]' : ''}`}>
+            <h3 className="font-serif text-lg font-bold text-[#0F1419] dark:text-white">
+              Google AdSense
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="md:col-span-2">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  AdSense Publisher ID
+                </label>
+                <input
+                  value={form.adsensePublisherId}
+                  onChange={(e) => setForm({ ...form, adsensePublisherId: e.target.value })}
+                  placeholder="ca-pub-XXXXXXXXXXXXXXXX"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  Header Leaderboard Slot ID
+                </label>
+                <input
+                  value={form.headerSlotId}
+                  onChange={(e) => setForm({ ...form, headerSlotId: e.target.value })}
+                  className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  In-Article Ad Slot ID
+                </label>
+                <input
+                  value={form.inArticleSlotId}
+                  onChange={(e) => setForm({ ...form, inArticleSlotId: e.target.value })}
+                  className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  Right Rail Sidebar Slot ID
+                </label>
+                <input
+                  value={form.sidebarSlotId}
+                  onChange={(e) => setForm({ ...form, sidebarSlotId: e.target.value })}
+                  className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  Footer Banner Slot ID
+                </label>
+                <input
+                  value={form.footerSlotId}
+                  onChange={(e) => setForm({ ...form, footerSlotId: e.target.value })}
+                  className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="flex items-center gap-3 pt-2">
           <button
@@ -400,20 +521,88 @@ export function AdminAdsTab() {
 }
 
 export function AdminUsersAndDeployTab({ mode }: { mode: 'users' | 'deploy' }) {
-  const { usersList, subscribers, seedCloudContent } = useBlog();
+  const {
+    usersList,
+    adminEmails,
+    subscribers,
+    seedCloudContent,
+    addAdminEmail,
+    removeAdminEmail,
+  } = useBlog();
   const [seeding, setSeeding] = useState(false);
   const [seeded, setSeeded] = useState(false);
+  const [newAdminEmail, setNewAdminEmail] = useState('');
 
   if (mode === 'users') {
+    const handleAddAdmin = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!newAdminEmail.trim()) return;
+      await addAdminEmail(newAdminEmail);
+      setNewAdminEmail('');
+    };
+
     return (
       <div className="space-y-6">
         <div>
           <h2 className="font-serif text-2xl font-bold text-[#0F1419] dark:text-white">
-            Registered Readers &amp; Subscribers
+            Admins, Readers &amp; Subscribers
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-            {usersList.length} accounts · {subscribers.length} newsletter subscribers
+            {adminEmails.length + 1} authorized admin(s) · {usersList.length} accounts · {subscribers.length} subscribers
           </p>
+        </div>
+
+        {/* Dynamic Admin Manager */}
+        <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-5 space-y-4">
+          <div className="flex items-start gap-2.5">
+            <ShieldCheck className="w-5 h-5 text-[#0F2942] dark:text-blue-400 shrink-0 mt-0.5" />
+            <div>
+              <h3 className="font-serif text-lg font-bold text-[#0F1419] dark:text-white">
+                Manage Admin Access
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Regular readers never see the Admin link. Any verified email listed below automatically unlocks the Admin Panel upon signing in.
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleAddAdmin} className="flex flex-col sm:flex-row gap-2">
+            <input
+              type="email"
+              required
+              value={newAdminEmail}
+              onChange={(e) => setNewAdminEmail(e.target.value)}
+              placeholder="teammate@gmail.com"
+              className="flex-1 px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md"
+            />
+            <button
+              type="submit"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#0F2942] hover:bg-[#173B5E] rounded-md inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Add Admin Email
+            </button>
+          </form>
+
+          <div className="divide-y divide-[#E2E6EC] dark:divide-[#222C3A]">
+            <div className="py-2.5 flex items-center justify-between text-xs">
+              <span className="font-mono text-slate-800 dark:text-slate-100">{ADMIN_EMAIL}</span>
+              <span className="text-slate-500">Primary Owner</span>
+            </div>
+            {adminEmails.map((email) => (
+              <div key={email} className="py-2.5 flex items-center justify-between text-xs">
+                <span className="font-mono text-slate-800 dark:text-slate-100">{email}</span>
+                <button
+                  type="button"
+                  onClick={() => void removeAdminEmail(email)}
+                  className="inline-flex items-center gap-1 text-red-600 hover:underline"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Remove
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
@@ -473,7 +662,7 @@ export function AdminUsersAndDeployTab({ mode }: { mode: 'users' | 'deploy' }) {
           Firebase, GitHub, Vercel &amp; Search Console Setup
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          Complete these four steps once to launch your live production newsroom.
+          Complete these four steps once to launch your live production newsroom under Klorix Tech.
         </p>
       </div>
 
@@ -483,7 +672,7 @@ export function AdminUsersAndDeployTab({ mode }: { mode: 'users' | 'deploy' }) {
             01. Firebase Console (klorix-blog)
           </h3>
           <p>Enable <strong>Google</strong> and <strong>Email/Password</strong> under Authentication → Sign-in method.</p>
-          <p>Create Firestore Database and paste the entire contents of <code className="font-mono">firebase.rules</code> (included in project root) into Rules → Publish.</p>
+          <p>Create Firestore Database and paste the updated <code className="font-mono">firebase.rules</code> file (included in project root) into Rules → Publish.</p>
           <p>Add your Vercel domain to Authentication → Settings → Authorized domains.</p>
           <button
             type="button"
@@ -523,10 +712,10 @@ export function AdminUsersAndDeployTab({ mode }: { mode: 'users' | 'deploy' }) {
 
         <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-5 space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
           <h3 className="font-serif text-base font-bold text-[#0F1419] dark:text-white">
-            04. Google AdSense &amp; Revenue
+            04. Adsterra &amp; AdSense Monetization
           </h3>
-          <p>After publishing regular original reports and verifying traffic in Search Console, apply for AdSense with your custom domain.</p>
-          <p>Paste your <code className="font-mono">ca-pub-...</code> ID and slot IDs in <strong>Admin → Monetization</strong> to activate header, in-article, sidebar, and footer placements.</p>
+          <p>Connect your <strong>Adsterra</strong> Smartlink or HTTPS banner URLs right away in <strong>Admin → Monetization</strong>.</p>
+          <p>Once your traffic grows, add Google AdSense Publisher ID and Slot IDs to run either network or both side-by-side.</p>
         </div>
       </div>
     </div>

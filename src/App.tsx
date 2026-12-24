@@ -3,21 +3,34 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Moon, ShieldCheck, Sun, X } from 'lucide-react';
 import { BlogProvider, useBlog } from './context/BlogContext';
 import { Header, AppView } from './components/Header';
 import { NEWS_CATEGORIES, NewsFeedView } from './components/NewsFeedView';
 import { ArticleDetailView } from './components/ArticleDetailView';
 import { VideosPageView } from './components/VideosPageView';
+import { InfoPageId, InfoPagesView } from './components/InfoPagesView';
+import { CookieConsent } from './components/CookieConsent';
 import { AdminPanel } from './components/admin/AdminPanel';
 import { AuthModal } from './components/AuthModal';
 import { VideoModal } from './components/VideoModal';
 import { Footer } from './components/Footer';
 import { Article, NewsCategory, VideoBriefing } from './types/blog';
 
-function ClorixShell() {
-  const { articles, isDark, toggleDark, trackPageView, branding } = useBlog();
+const INFO_PAGE_IDS: InfoPageId[] = [
+  'about',
+  'editorial',
+  'contact',
+  'privacy',
+  'terms',
+  'cookies',
+];
+
+const ALL_VIEWS: AppView[] = ['news', 'videos', 'saved', 'admin', ...INFO_PAGE_IDS];
+
+function KlorixShell() {
+  const { articles, user, isAdmin, authReady, isDark, toggleDark, trackPageView, branding } = useBlog();
 
   const [activeView, setActiveView] = useState<AppView>('news');
   const [selectedCategory, setSelectedCategory] = useState<NewsCategory>('Top Stories');
@@ -25,6 +38,7 @@ function ClorixShell() {
   const [activeVideo, setActiveVideo] = useState<VideoBriefing | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const prevAdminRef = useRef<boolean>(false);
 
   // Hydrate initial view from URL query params for SEO-friendly shareable links
   useEffect(() => {
@@ -36,24 +50,46 @@ function ClorixShell() {
     if (slug) {
       setSelectedArticleSlug(slug);
       setActiveView('news');
-    } else if (view && ['news', 'videos', 'saved', 'admin'].includes(view)) {
+    } else if (view && ALL_VIEWS.includes(view)) {
       setActiveView(view);
     }
     if (cat && NEWS_CATEGORIES.includes(cat)) {
       setSelectedCategory(cat);
     }
 
-    // Track initial homepage visit if not deep-linked to an article
+    // Track initial visit if not deep-linked to an article
     if (!slug) {
       void trackPageView(window.location.pathname + window.location.search);
     }
   }, [trackPageView]);
+
+  // Automatically open Admin Panel (Audience & Traffic inside) when an authorized admin signs in
+  useEffect(() => {
+    if (!authReady) return;
+    if (!prevAdminRef.current && isAdmin && user) {
+      // Only auto-jump if signing in from public home/auth modal flow
+      if (activeView === 'news' && !selectedArticleSlug) {
+        setActiveView('admin');
+        window.history.replaceState({}, '', '/?view=admin');
+      }
+    }
+    prevAdminRef.current = isAdmin;
+  }, [authReady, isAdmin, user, activeView, selectedArticleSlug]);
+
+  // Quietly return regular readers to Headlines if they visit /?view=admin
+  useEffect(() => {
+    if (authReady && activeView === 'admin' && !isAdmin) {
+      setActiveView('news');
+      window.history.replaceState({}, '', '/');
+    }
+  }, [authReady, activeView, isAdmin]);
 
   const activeArticle: Article | null = selectedArticleSlug
     ? articles.find((a) => a.slug === selectedArticleSlug) || null
     : null;
 
   const navigate = (view: AppView) => {
+    if (view === 'admin' && !isAdmin) return;
     setActiveView(view);
     setSelectedArticleSlug(null);
     setMobileMenuOpen(false);
@@ -79,6 +115,7 @@ function ClorixShell() {
     window.history.replaceState({}, '', `/?article=${encodeURIComponent(article.slug)}`);
   };
 
+  const isInfoPage = INFO_PAGE_IDS.includes(activeView as InfoPageId);
   const relatedArticles = activeArticle
     ? articles.filter((a) => a.status === 'published' && a.id !== activeArticle.id)
     : [];
@@ -140,12 +177,28 @@ function ClorixShell() {
               </button>
               <button
                 type="button"
-                onClick={() => navigate('admin')}
-                className="w-full text-left px-3 py-2 text-sm font-medium rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
+                onClick={() => navigate('about')}
+                className="w-full text-left px-3 py-2 text-sm font-medium rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <ShieldCheck className="w-4 h-4" />
-                Admin Desk
+                About Us
               </button>
+              <button
+                type="button"
+                onClick={() => navigate('contact')}
+                className="w-full text-left px-3 py-2 text-sm font-medium rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
+              >
+                Contact
+              </button>
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => navigate('admin')}
+                  className="w-full text-left px-3 py-2 text-sm font-medium rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  Admin Desk
+                </button>
+              )}
             </div>
 
             <div className="py-4 space-y-0.5 flex-1">
@@ -182,10 +235,16 @@ function ClorixShell() {
 
       {/* Main Content Area */}
       <div className="flex-1 w-full">
-        {activeView === 'admin' ? (
+        {activeView === 'admin' && isAdmin ? (
           <AdminPanel onOpenAuth={() => setAuthOpen(true)} />
         ) : activeView === 'videos' ? (
           <VideosPageView onWatchVideo={(v) => setActiveVideo(v)} />
+        ) : isInfoPage ? (
+          <InfoPagesView
+            page={activeView as InfoPageId}
+            onBack={() => navigate('news')}
+            onNavigateInfo={(p) => navigate(p)}
+          />
         ) : activeArticle ? (
           <ArticleDetailView
             article={activeArticle}
@@ -210,6 +269,10 @@ function ClorixShell() {
         <Footer onNavigate={navigate} onSelectCategory={selectCategory} />
       )}
 
+      {activeView !== 'admin' && (
+        <CookieConsent onOpenPolicy={(p) => navigate(p)} />
+      )}
+
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
       <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
     </div>
@@ -219,7 +282,7 @@ function ClorixShell() {
 export default function App() {
   return (
     <BlogProvider>
-      <ClorixShell />
+      <KlorixShell />
     </BlogProvider>
   );
 }

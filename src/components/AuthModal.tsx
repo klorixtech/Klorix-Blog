@@ -94,7 +94,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               className="font-serif text-xl font-bold text-[#0F2942] dark:text-white"
             >
               {mode === 'signin'
-                ? 'Sign in to Clorix Blog'
+                ? 'Sign in to Klorix Blog'
                 : mode === 'signup'
                 ? 'Create Reader Account'
                 : 'Reset Password'}
@@ -255,7 +255,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
           <div className="text-center text-xs text-slate-500 dark:text-slate-400 pt-1">
             {mode === 'signin' ? (
               <>
-                New to Clorix Blog?{' '}
+                New to Klorix Blog?{' '}
                 <button
                   type="button"
                   onClick={() => {

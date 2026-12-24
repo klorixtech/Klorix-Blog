@@ -88,7 +88,7 @@ export function AdminAiDeskTab() {
       const saved = await saveArticle({
         ...data.article,
         coverImage: DEFAULT_COVERS[category],
-        coverCaption: `${category} briefing curated by Clorix Blog.`,
+        coverCaption: `${category} briefing curated by Klorix Blog.`,
         status: publishImmediately ? 'published' : 'draft',
         isFeatured: false,
       });
