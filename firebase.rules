@@ -1,0 +1,209 @@
+rules_version = '2';
+
+// Clorix Blog — Hardened Firestore Security Rules (klorix-blog)
+// Paste this entire file into Firebase Console -> Firestore Database -> Rules -> Publish.
+// Update the ADMIN_EMAILS list inside isAdmin() if you add more editors.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Helper Functions
+    // -------------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isVerifiedAdminEmail() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'klorixtech@gmail.com'
+        ];
+    }
+
+    // Allows initial bootstrap via verified admin email OR Firestore role flag
+    function isAdmin() {
+      return isVerifiedAdminEmail()
+        || (
+          isSignedIn()
+          && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalUrl(val, maxLen) {
+      return !(val is string) || val.size() == 0 || (
+        val.size() <= maxLen && (
+          val.matches('^https?://.*') ||
+          val.matches('^/.*') ||
+          val.matches('^data:image/(png|jpeg|jpg|webp|gif);base64,.*')
+        )
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. News Articles / Blog Posts (/posts/{postId})
+    // Public can read published articles. Only Admins can create, edit, delete.
+    // View counter increment is allowed safely without altering content fields.
+    // -------------------------------------------------------------------------
+    match /posts/{postId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+
+      allow create: if isAdmin()
+        && isValidString(request.resource.data.title, 5, 220)
+        && isValidString(request.resource.data.slug, 3, 240)
+        && isValidString(request.resource.data.excerpt, 10, 600)
+        && isValidString(request.resource.data.content, 20, 80000)
+        && request.resource.data.status in ['published', 'draft']
+        && isValidString(request.resource.data.category, 2, 60)
+        && isValidOptionalUrl(request.resource.data.coverImage, 400000);
+
+      allow update: if isAdmin()
+        || (
+          // Public readers may only increment viewCount by +1
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
+          && request.resource.data.views is int
+          && request.resource.data.views == (resource.data.get('views', 0) + 1)
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. YouTube Video Briefings (/videos/{videoId})
+    // Public read; Admin write.
+    // -------------------------------------------------------------------------
+    match /videos/{videoId} {
+      allow read: if true;
+
+      allow create, update: if isAdmin()
+        && isValidString(request.resource.data.title, 4, 200)
+        && isValidString(request.resource.data.youtubeId, 11, 11)
+        && isValidString(request.resource.data.category, 2, 60);
+
+      allow delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. Site Settings, Logo & SEO Metadata (/settings/{docId})
+    // Public read (for header logo, SEO tags, ad slots); Admin write.
+    // -------------------------------------------------------------------------
+    match /settings/{docId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && docId in ['site', 'seo', 'ads', 'automation'];
+      allow delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. User Profiles & Saved Bookmarks (/users/{userId})
+    // Strictly private: owner or Admin can read; owner can update safe profile
+    // fields (never escalating their own role).
+    // -------------------------------------------------------------------------
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+
+      allow create: if isOwner(userId)
+        && request.resource.data.role == 'reader'
+        && isValidString(request.resource.data.email, 5, 200);
+
+      allow update: if isAdmin()
+        || (
+          isOwner(userId)
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.email == resource.data.email
+        );
+
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. Traffic & Audience Analytics Events (/analytics_events/{eventId})
+    // Anyone may log a single validated page-view event (append-only).
+    // Only Admins may read, list, update, or delete analytics records.
+    // -------------------------------------------------------------------------
+    match /analytics_events/{eventId} {
+      allow read, list: if isAdmin();
+
+      allow create: if request.resource.data.keys().hasAll([
+          'sessionId', 'path', 'device', 'country', 'region', 'timestamp'
+        ])
+        && isValidString(request.resource.data.sessionId, 8, 80)
+        && isValidString(request.resource.data.path, 1, 260)
+        && request.resource.data.device in ['Desktop', 'Mobile', 'Tablet']
+        && isValidString(request.resource.data.country, 2, 80)
+        && isValidString(request.resource.data.region, 2, 100);
+
+      allow update, delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. Newsletter Subscribers (/subscribers/{subId})
+    // Public create with basic email check; Admin read/manage.
+    // -------------------------------------------------------------------------
+    match /subscribers/{subId} {
+      allow read, list, update, delete: if isAdmin();
+
+      allow create: if isValidString(request.resource.data.email, 5, 200)
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. Article Comments (/comments/{commentId})
+    // Public read; signed-in readers can create; owner or Admin can delete.
+    // -------------------------------------------------------------------------
+    match /comments/{commentId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && isValidString(request.resource.data.postId, 2, 120)
+        && isValidString(request.resource.data.text, 2, 1200);
+
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+/*
+===============================================================================
+FIREBASE STORAGE RULES (Optional — paste in Storage -> Rules if uploading logos
+directly to Firebase Storage bucket klorix-blog.firebasestorage.app)
+===============================================================================
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /branding/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['klorixtech@gmail.com']
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+    match /covers/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['klorixtech@gmail.com']
+        && request.resource.size < 4 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}
+*/

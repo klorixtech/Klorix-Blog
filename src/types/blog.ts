@@ -1,0 +1,133 @@
+export type NewsCategory =
+  | 'Top Stories'
+  | 'U.S. News'
+  | 'World'
+  | 'Business'
+  | 'Tech & AI'
+  | 'Politics'
+  | 'Science'
+  | 'Health'
+  | 'Entertainment';
+
+export interface GroundedSource {
+  url: string;
+  title: string;
+}
+
+export interface Article {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  pullQuote?: string;
+  category: Exclude<NewsCategory, 'Top Stories'>;
+  author: string;
+  readTime: string;
+  coverImage: string;
+  coverCaption?: string;
+  tags: string[];
+  status: 'published' | 'draft';
+  isFeatured?: boolean;
+  isBreaking?: boolean;
+  isAiGenerated?: boolean;
+  sources?: GroundedSource[];
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string;
+  views: number;
+  publishedAt: string; // ISO string
+  updatedAt?: string;
+}
+
+export interface VideoBriefing {
+  id: string;
+  title: string;
+  youtubeId: string;
+  description: string;
+  category: Exclude<NewsCategory, 'Top Stories'>;
+  duration: string;
+  channelName: string;
+  publishedAt: string;
+  views: number;
+}
+
+export interface SiteBranding {
+  siteName: string;
+  tagline: string;
+  logoDataUrl: string; // Uploaded data URL or external https URL
+  accentColor: string;
+  twitterHandle: string;
+  youtubeChannelUrl: string;
+  contactEmail: string;
+  footerCopyright: string;
+}
+
+export interface SeoSettings {
+  metaTitle: string;
+  metaDescription: string;
+  metaKeywords: string;
+  canonicalBaseUrl: string;
+  googleSiteVerification: string;
+  ogImageUrl: string;
+  robotsIndex: boolean;
+}
+
+export interface AdSettings {
+  adsEnabled: boolean;
+  adsensePublisherId: string;
+  headerSlotId: string;
+  inArticleSlotId: string;
+  sidebarSlotId: string;
+  footerSlotId: string;
+}
+
+export interface AutomationSettings {
+  autoPostEnabled: boolean;
+  intervalMinutes: number;
+  defaultCategory: Exclude<NewsCategory, 'Top Stories'>;
+  defaultTone: 'Breaking News' | 'In-Depth Analysis' | 'Explainer';
+  topicQueue: string[];
+  lastRunAt?: string;
+}
+
+export interface AnalyticsEvent {
+  id: string;
+  sessionId: string;
+  path: string;
+  articleTitle?: string;
+  device: 'Desktop' | 'Mobile' | 'Tablet';
+  browser: string;
+  country: string;
+  region: string;
+  city?: string;
+  referrer: string;
+  timestamp: string;
+}
+
+export interface UserProfile {
+  uid: string;
+  email: string;
+  displayName: string;
+  photoURL?: string;
+  role: 'admin' | 'reader';
+  savedArticleIds: string[];
+  createdAt: string;
+  lastLoginAt: string;
+}
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  subscribedAt: string;
+  source?: string;
+}
+
+export interface ArticleComment {
+  id: string;
+  postId: string;
+  userId: string;
+  authorName: string;
+  text: string;
+  createdAt: string;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Clorix Blog",
+  "description": "Independent U.S. & International News, Analysis, and Video Briefings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
