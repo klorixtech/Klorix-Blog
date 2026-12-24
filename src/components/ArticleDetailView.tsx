@@ -141,6 +141,27 @@ export function ArticleDetailView({
         </div>
       </div>
 
+      {/* Semantic Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumb" className="mb-5 text-xs text-slate-500 dark:text-slate-400">
+        <ol className="flex flex-wrap items-center gap-1.5">
+          <li>
+            <button
+              type="button"
+              onClick={onBack}
+              className="hover:text-[#0F2942] dark:hover:text-white hover:underline"
+            >
+              Home
+            </button>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="font-medium text-slate-700 dark:text-slate-200">{article.category}</li>
+          <li aria-hidden="true">/</li>
+          <li className="truncate max-w-[260px] sm:max-w-md" aria-current="page">
+            {article.title}
+          </li>
+        </ol>
+      </nav>
+
       {/* 2-Column Asymmetric Broadsheet Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
         {/* Main Editorial Reading Column */}
@@ -152,7 +173,9 @@ export function ArticleDetailView({
                 {article.category}
               </span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono tabular-nums">{formattedDate}</span>
+              <time dateTime={article.publishedAt} className="font-mono tabular-nums">
+                {formattedDate}
+              </time>
               <span aria-hidden="true">·</span>
               <span>{article.readTime}</span>
               {article.isAiGenerated && (

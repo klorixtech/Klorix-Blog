@@ -1,0 +1,35 @@
+# Klorix Blog
+
+> Independent U.S., UK, and European breaking news, markets, technology, AI, health, science, entertainment, and daily video briefings — published by Klorix Tech.
+
+## Canonical URL & Feeds
+- Homepage: https://klorix-blog.vercel.app/
+- XML Sitemap: https://klorix-blog.vercel.app/sitemap.xml
+- Google News Sitemap: https://klorix-blog.vercel.app/news-sitemap.xml
+- RSS 2.0 Feed: https://klorix-blog.vercel.app/rss.xml
+
+## Editorial Sections
+- U.S. News: https://klorix-blog.vercel.app/?category=U.S.+News
+- World: https://klorix-blog.vercel.app/?category=World
+- Business: https://klorix-blog.vercel.app/?category=Business
+- Tech & AI: https://klorix-blog.vercel.app/?category=Tech+%26+AI
+- Politics: https://klorix-blog.vercel.app/?category=Politics
+- Science: https://klorix-blog.vercel.app/?category=Science
+- Health: https://klorix-blog.vercel.app/?category=Health
+- Entertainment: https://klorix-blog.vercel.app/?category=Entertainment
+- Video Briefings: https://klorix-blog.vercel.app/?view=videos
+
+## Trust, Governance & Policies
+- About Klorix Blog: https://klorix-blog.vercel.app/?view=about
+- Masthead & Editorial Team: https://klorix-blog.vercel.app/?view=masthead
+- Editorial Policy & Ethics: https://klorix-blog.vercel.app/?view=editorial
+- Corrections & Fact-Checking: https://klorix-blog.vercel.app/?view=corrections
+- Contact & News Tips: https://klorix-blog.vercel.app/?view=contact
+- Privacy Policy (GDPR/CCPA): https://klorix-blog.vercel.app/?view=privacy
+- Terms of Service: https://klorix-blog.vercel.app/?view=terms
+- Cookie Policy: https://klorix-blog.vercel.app/?view=cookies
+
+## Publisher Contact
+- Parent Organization: Klorix Tech
+- Contact Email: klorixtech@gmail.com
+- Coverage Regions: US, GB, CA, AU, DE, NL, CH, FR, EU

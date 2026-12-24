@@ -4,8 +4,10 @@ import { useBlog } from '../context/BlogContext';
 
 export type InfoPageId =
   | 'about'
-  | 'contact'
+  | 'masthead'
   | 'editorial'
+  | 'corrections'
+  | 'contact'
   | 'privacy'
   | 'terms'
   | 'cookies';
@@ -18,7 +20,9 @@ interface InfoPagesViewProps {
 
 const PAGE_NAV: Array<{ id: InfoPageId; label: string }> = [
   { id: 'about', label: 'About Us' },
+  { id: 'masthead', label: 'Masthead' },
   { id: 'editorial', label: 'Editorial Policy' },
+  { id: 'corrections', label: 'Corrections' },
   { id: 'contact', label: 'Contact & Tips' },
   { id: 'privacy', label: 'Privacy Policy' },
   { id: 'terms', label: 'Terms of Service' },
@@ -117,6 +121,73 @@ export function InfoPagesView({ page, onBack, onNavigateInfo }: InfoPagesViewPro
           </>
         )}
 
+        {page === 'masthead' && (
+          <>
+            <header className="pb-5 border-b border-[#E2E6EC] dark:border-[#222C3A]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+                Ownership &amp; Newsroom
+              </p>
+              <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#0F1419] dark:text-white mt-2">
+                Masthead &amp; Editorial Team
+              </h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                Published and operated by {agency} for readers across the U.S., UK, Canada, Australia, and Europe.
+              </p>
+            </header>
+
+            <div className="space-y-5 text-[15px] leading-[1.8] text-slate-700 dark:text-slate-300">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A]">
+                  <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">Publisher</p>
+                  <p className="font-serif text-lg font-bold text-[#0F1419] dark:text-white mt-1">{agency}</p>
+                  <p className="text-xs text-slate-500 mt-1">Independent digital media &amp; technology group</p>
+                </div>
+                <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A]">
+                  <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">Editorial Desk Email</p>
+                  <a href={`mailto:${email}`} className="font-mono text-sm text-[#0F2942] dark:text-blue-400 hover:underline mt-1 block break-all">
+                    {email}
+                  </a>
+                  <p className="text-xs text-slate-500 mt-1">News tips, corrections &amp; syndication</p>
+                </div>
+              </div>
+
+              <h2 className="font-serif text-xl font-bold text-[#0F1419] dark:text-white pt-2">
+                Specialized Reporting Desks
+              </h2>
+              <ul className="divide-y divide-[#E2E6EC] dark:divide-[#222C3A] text-sm">
+                <li className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <strong className="text-[#0F1419] dark:text-white">Klorix Markets &amp; Fintech Desk</strong>
+                  <span className="text-slate-500">Wall Street, Federal Reserve, instant payments &amp; banking</span>
+                </li>
+                <li className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <strong className="text-[#0F1419] dark:text-white">Klorix Europe Desk</strong>
+                  <span className="text-slate-500">ECB, Bank of England, EU economy &amp; transatlantic trade</span>
+                </li>
+                <li className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <strong className="text-[#0F1419] dark:text-white">Klorix Technology &amp; AI Policy Desk</strong>
+                  <span className="text-slate-500">Data centers, semiconductors, EU AI Act &amp; enterprise AI</span>
+                </li>
+                <li className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <strong className="text-[#0F1419] dark:text-white">Klorix Washington Bureau</strong>
+                  <span className="text-slate-500">Capitol Hill, infrastructure, trade &amp; national policy</span>
+                </li>
+                <li className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <strong className="text-[#0F1419] dark:text-white">Klorix Science, Space &amp; Health Desk</strong>
+                  <span className="text-slate-500">Clinical trials, biotech, aerospace &amp; clean energy</span>
+                </li>
+                <li className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <strong className="text-[#0F1419] dark:text-white">Klorix Media &amp; Video Desk</strong>
+                  <span className="text-slate-500">Streaming industry, Hollywood &amp; daily visual briefings</span>
+                </li>
+              </ul>
+
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Revenue is generated independently through clearly labeled programmatic advertising and never influences editorial selection or conclusions.
+              </p>
+            </div>
+          </>
+        )}
+
         {page === 'editorial' && (
           <>
             <header className="pb-5 border-b border-[#E2E6EC] dark:border-[#222C3A]">
@@ -159,6 +230,50 @@ export function InfoPagesView({ page, onBack, onNavigateInfo }: InfoPagesViewPro
               </h2>
               <p>
                 Display advertising served through Adsterra or Google AdSense is clearly separated from news content and never influences editorial headlines or reporting conclusions.
+              </p>
+            </div>
+          </>
+        )}
+
+        {page === 'corrections' && (
+          <>
+            <header className="pb-5 border-b border-[#E2E6EC] dark:border-[#222C3A]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+                Accountability &amp; Accuracy
+              </p>
+              <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#0F1419] dark:text-white mt-2">
+                Corrections &amp; Fact-Checking Policy
+              </h1>
+              <p className="text-xs font-mono text-slate-500 mt-2">Last updated: December 24, 2026</p>
+            </header>
+
+            <div className="space-y-4 text-[15px] leading-[1.8] text-slate-700 dark:text-slate-300">
+              <p>
+                Accuracy is the foundation of reader trust at <strong>{site}</strong>. Whenever a published article contains a factual error, misstated figure, or outdated attribution, our editorial desk corrects it promptly and transparently.
+              </p>
+              <h2 className="font-serif text-xl font-bold text-[#0F1419] dark:text-white pt-2">
+                How to Report a Correction
+              </h2>
+              <p>
+                Email{' '}
+                <a href={`mailto:${email}`} className="text-[#0F2942] dark:text-blue-400 underline">
+                  {email}
+                </a>{' '}
+                with the subject line <strong>Correction Request</strong>, include the article URL, the specific statement in question, and a primary source link if available. Our team reviews every submission within 24–48 business hours.
+              </p>
+              <h2 className="font-serif text-xl font-bold text-[#0F1419] dark:text-white pt-2">
+                How Corrections Are Handled
+              </h2>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li><strong>Minor typos or formatting edits:</strong> Fixed immediately without altering meaning.</li>
+                <li><strong>Factual clarifications:</strong> Updated in the article body with a refreshed modification timestamp reflected in page metadata and structured data.</li>
+                <li><strong>Substantive corrections:</strong> Appended with an explicit correction note explaining what changed and why.</li>
+              </ul>
+              <h2 className="font-serif text-xl font-bold text-[#0F1419] dark:text-white pt-2">
+                Recent Corrections Log
+              </h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                No substantive factual corrections have been logged during the current publishing cycle.
               </p>
             </div>
           </>

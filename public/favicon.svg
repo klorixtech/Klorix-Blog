@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Klorix Blog">
+  <rect width="64" height="64" rx="10" fill="#0F2942"/>
+  <rect x="0" y="54" width="64" height="10" rx="0" fill="#B91C1C"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="38" fill="#FFFFFF">K</text>
+</svg>

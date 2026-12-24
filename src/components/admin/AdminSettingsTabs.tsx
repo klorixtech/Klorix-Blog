@@ -9,7 +9,11 @@ import {
 } from 'lucide-react';
 import { useBlog } from '../../context/BlogContext';
 import { ADMIN_EMAIL } from '../../lib/firebase';
-import { generateSitemapXml } from '../../lib/seo';
+import {
+  generateNewsSitemapXml,
+  generateRssXml,
+  generateSitemapXml,
+} from '../../lib/seo';
 
 export function AdminBrandingTab() {
   const { branding, updateBranding } = useBlog();
@@ -175,9 +179,15 @@ export function AdminBrandingTab() {
 }
 
 export function AdminSeoTab() {
-  const { seo, articles, updateSeo } = useBlog();
+  const { seo, branding, articles, updateSeo } = useBlog();
   const [form, setForm] = useState(seo);
   const [saved, setSaved] = useState(false);
+
+  const publishedArticles = articles.filter((a) => a.status === 'published');
+  const withSeoTitle = publishedArticles.filter((a) => (a.seoTitle || a.title).length >= 25).length;
+  const withSeoDesc = publishedArticles.filter((a) => (a.seoDescription || a.excerpt).length >= 80).length;
+  const withImages = publishedArticles.filter((a) => Boolean(a.coverImage)).length;
+  const withSources = publishedArticles.filter((a) => (a.sources?.length || 0) > 0).length;
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -186,13 +196,12 @@ export function AdminSeoTab() {
     setTimeout(() => setSaved(false), 2500);
   };
 
-  const handleDownloadSitemap = () => {
-    const xml = generateSitemapXml(form, articles);
-    const blob = new Blob([xml], { type: 'application/xml' });
+  const triggerXmlDownload = (filename: string, xml: string, mime = 'application/xml') => {
+    const blob = new Blob([xml], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'sitemap.xml';
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -205,17 +214,67 @@ export function AdminSeoTab() {
             SEO &amp; Google Search Console
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Control meta tags, canonical domain, Search Console verification, and XML sitemaps.
+            Control meta tags, canonical domain, Search Console verification, Google News sitemap, and RSS feed.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleDownloadSitemap}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
-        >
-          <Download className="w-3.5 h-3.5" />
-          Download sitemap.xml
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => triggerXmlDownload('sitemap.xml', generateSitemapXml(form, articles))}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+          >
+            <Download className="w-3.5 h-3.5" />
+            sitemap.xml
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              triggerXmlDownload('news-sitemap.xml', generateNewsSitemapXml(form, branding, articles))
+            }
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+          >
+            <Download className="w-3.5 h-3.5" />
+            news-sitemap.xml
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              triggerXmlDownload('rss.xml', generateRssXml(form, branding, articles), 'application/rss+xml')
+            }
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+          >
+            <Download className="w-3.5 h-3.5" />
+            rss.xml
+          </button>
+        </div>
+      </div>
+
+      {/* Live SEO Health Readiness Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-4">
+          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Indexed Reports</p>
+          <p className="text-xl font-bold tabular-nums text-[#0F1419] dark:text-white mt-1">
+            {publishedArticles.length}
+          </p>
+        </div>
+        <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-4">
+          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Meta Titles Ready</p>
+          <p className="text-xl font-bold tabular-nums text-[#0F1419] dark:text-white mt-1">
+            {withSeoTitle}/{publishedArticles.length}
+          </p>
+        </div>
+        <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-4">
+          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Meta Descriptions</p>
+          <p className="text-xl font-bold tabular-nums text-[#0F1419] dark:text-white mt-1">
+            {withSeoDesc}/{publishedArticles.length}
+          </p>
+        </div>
+        <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-4">
+          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">1200px Images / Sources</p>
+          <p className="text-xl font-bold tabular-nums text-[#0F1419] dark:text-white mt-1">
+            {withImages} / {withSources}
+          </p>
+        </div>
       </div>
 
       <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-6 space-y-4">
@@ -262,16 +321,30 @@ export function AdminSeoTab() {
               className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md"
             />
           </div>
-          <div>
+          <div className="md:col-span-2">
             <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
-              Google Search Console Verification Code
+              Google Search Console HTML Tag or Verification Code
             </label>
             <input
               value={form.googleSiteVerification}
-              onChange={(e) => setForm({ ...form, googleSiteVerification: e.target.value })}
-              placeholder="Paste content value from meta tag"
+              onChange={(e) => {
+                const raw = e.target.value.trim();
+                const metaMatch = raw.match(/content=["']([A-Za-z0-9_-]{8,120})["']/i);
+                const clean = metaMatch ? metaMatch[1] : raw.replace(/[^A-Za-z0-9_-]/g, '');
+                setForm({ ...form, googleSiteVerification: clean });
+              }}
+              placeholder='Paste <meta name="google-site-verification" content="..." /> or token'
               className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
             />
+            {form.googleSiteVerification ? (
+              <p className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-1.5 font-mono break-all">
+                Active in &lt;head&gt;: &lt;meta name=&quot;google-site-verification&quot; content=&quot;{form.googleSiteVerification}&quot; /&gt;
+              </p>
+            ) : (
+              <p className="text-[11px] text-slate-500 mt-1">
+                Paste the full HTML meta tag from Google Search Console — only the verified token is saved safely.
+              </p>
+            )}
           </div>
           <div className="md:col-span-2">
             <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
@@ -703,11 +776,11 @@ export function AdminUsersAndDeployTab({ mode }: { mode: 'users' | 'deploy' }) {
 
         <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-5 space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
           <h3 className="font-serif text-base font-bold text-[#0F1419] dark:text-white">
-            03. Google Search Console Verification
+            03. Google Search Console &amp; Google News
           </h3>
           <p>Add your live Vercel or custom domain inside Google Search Console.</p>
           <p>Copy the HTML verification meta value into <strong>Admin → SEO</strong> and save.</p>
-          <p>Download the updated <code className="font-mono">sitemap.xml</code> or submit <code className="font-mono">/sitemap.xml</code> and <code className="font-mono">/robots.txt</code>.</p>
+          <p>Submit <code className="font-mono">/sitemap.xml</code>, <code className="font-mono">/news-sitemap.xml</code>, and connect <code className="font-mono">/rss.xml</code> in Google News Publisher Center.</p>
         </div>
 
         <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-5 space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">

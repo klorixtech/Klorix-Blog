@@ -31,6 +31,7 @@ interface NewsFeedViewProps {
   onWatchVideo: (video: VideoBriefing) => void;
   onOpenVideosPage: () => void;
   showSavedOnly?: boolean;
+  initialSearchQuery?: string;
 }
 
 export function NewsFeedView({
@@ -40,6 +41,7 @@ export function NewsFeedView({
   onWatchVideo,
   onOpenVideosPage,
   showSavedOnly = false,
+  initialSearchQuery = '',
 }: NewsFeedViewProps) {
   const {
     articles,
@@ -50,7 +52,7 @@ export function NewsFeedView({
     subscribeNewsletter,
   } = useBlog();
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterDone, setNewsletterDone] = useState(false);
 

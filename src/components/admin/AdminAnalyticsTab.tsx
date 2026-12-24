@@ -96,25 +96,25 @@ export function AdminAnalyticsTab() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-5">
           <p className="text-xs text-slate-500 dark:text-slate-400">Recorded Page Views</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-[#0F1419] dark:text-white mt-1.5">
+          <p className="font-sans tabular-nums text-2xl font-bold tracking-tight text-[#0F1419] dark:text-white mt-1.5">
             {stats.totalEvents.toLocaleString()}
           </p>
         </div>
         <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-5">
           <p className="text-xs text-slate-500 dark:text-slate-400">Unique Sessions</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-[#0F1419] dark:text-white mt-1.5">
+          <p className="font-sans tabular-nums text-2xl font-bold tracking-tight text-[#0F1419] dark:text-white mt-1.5">
             {stats.uniqueSessions.toLocaleString()}
           </p>
         </div>
         <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-5">
           <p className="text-xs text-slate-500 dark:text-slate-400">Total Article Reads</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-[#0F1419] dark:text-white mt-1.5">
+          <p className="font-sans tabular-nums text-2xl font-bold tracking-tight text-[#0F1419] dark:text-white mt-1.5">
             {stats.totalArticleViews.toLocaleString()}
           </p>
         </div>
         <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg p-5">
           <p className="text-xs text-slate-500 dark:text-slate-400">Newsletter Subscribers</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-[#0F1419] dark:text-white mt-1.5">
+          <p className="font-sans tabular-nums text-2xl font-bold tracking-tight text-[#0F1419] dark:text-white mt-1.5">
             {subscribers.length.toLocaleString()}
           </p>
         </div>
@@ -149,7 +149,7 @@ export function AdminAnalyticsTab() {
                     <YAxis
                       type="category"
                       dataKey="label"
-                      width={150}
+                      width={175}
                       tick={{ fontSize: 11 }}
                     />
                     <Tooltip />

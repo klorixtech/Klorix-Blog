@@ -96,6 +96,13 @@ export interface AutomationSettings {
   intervalMinutes: number;
   defaultCategory: Exclude<NewsCategory, 'Top Stories'>;
   defaultTone: 'Breaking News' | 'In-Depth Analysis' | 'Explainer';
+  selectedModel?: string;
+  scheduleEnabled?: boolean;
+  scheduleHourEt?: number; // 0-23 in America/New_York
+  scheduleMinuteEt?: number; // 0-59
+  schedulePostsPerRun?: number;
+  useGeneratedCoverArt?: boolean;
+  lastScheduledDateEt?: string;
   topicQueue: string[];
   lastRunAt?: string;
 }

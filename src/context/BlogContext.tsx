@@ -139,10 +139,42 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
-  const [articles, setArticles] = useState<Article[]>(() => readLocal('articles', INITIAL_ARTICLES));
+  const [articles, setArticles] = useState<Article[]>(() => {
+    const legacySeedViews: Record<string, number> = {
+      'art-us-economy-2027': 4280,
+      'art-ai-datacenter-power': 3150,
+      'art-capitol-bipartisan-bill': 2640,
+      'art-global-shipping-routes': 1985,
+      'art-southwest-solar-storage': 1740,
+      'art-biomedical-diagnostics': 1520,
+    };
+    const stored = readLocal<Article[]>('articles', INITIAL_ARTICLES);
+    const normalized = stored.map((a) => ({
+      ...a,
+      views: legacySeedViews[a.id] === a.views ? 0 : a.views,
+      coverImage: a.coverImage
+        ? a.coverImage.replace(/^\/src\/assets\/images\//, '/images/')
+        : a.coverImage,
+    }));
+    const existingIds = new Set(normalized.map((a) => a.id));
+    const missingSeed = INITIAL_ARTICLES.filter((s) => !existingIds.has(s.id));
+    return missingSeed.length > 0
+      ? [...missingSeed, ...normalized].sort(
+          (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+        )
+      : normalized;
+  });
   const [videos, setVideos] = useState<VideoBriefing[]>(() => readLocal('videos', INITIAL_VIDEOS));
   const [branding, setBranding] = useState<SiteBranding>(() => readLocal('branding', DEFAULT_BRANDING));
-  const [seo, setSeo] = useState<SeoSettings>(() => readLocal('seo', DEFAULT_SEO));
+  const [seo, setSeo] = useState<SeoSettings>(() => {
+    const stored = readLocal('seo', DEFAULT_SEO);
+    return {
+      ...DEFAULT_SEO,
+      ...stored,
+      googleSiteVerification:
+        stored.googleSiteVerification || DEFAULT_SEO.googleSiteVerification,
+    };
+  });
   const [ads, setAds] = useState<AdSettings>(() => readLocal('ads', DEFAULT_ADS));
   const [automation, setAutomation] = useState<AutomationSettings>(() => readLocal('automation', DEFAULT_AUTOMATION));
   const [analyticsEvents, setAnalyticsEvents] = useState<AnalyticsEvent[]>(() => readLocal('analytics', []));
@@ -183,9 +215,11 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
     }
   }, [isDark]);
 
-  // Apply SEO tags whenever site settings change
+  // Apply baseline SEO tags on initial mount; view-level updates are managed by KlorixShell & ArticleDetailView
   useEffect(() => {
-    applySeoMetadata(seo, branding, null);
+    if (!window.location.search.includes('article=')) {
+      applySeoMetadata(seo, branding, null);
+    }
   }, [seo, branding]);
 
   // Initialize Firebase Analytics once
@@ -298,7 +332,16 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
           writeLocal('ads', next);
         }
         if (!postsSnap.empty) {
-          const loaded = postsSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Article, 'id'>) }));
+          const loaded = postsSnap.docs.map((d) => {
+            const raw = d.data() as Omit<Article, 'id'>;
+            return {
+              id: d.id,
+              ...raw,
+              coverImage: raw.coverImage
+                ? raw.coverImage.replace(/^\/src\/assets\/images\//, '/images/')
+                : raw.coverImage,
+            };
+          });
           setArticles(loaded);
           writeLocal('articles', loaded);
         }

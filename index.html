@@ -6,16 +6,38 @@
     <title>Klorix Blog — U.S., Europe &amp; Global News, Markets &amp; AI</title>
     <meta
       name="description"
-      content="Klorix Blog, by Klorix Tech, delivers independent U.S., UK, and European breaking news, markets, technology, AI, policy analysis, and daily video briefings."
+      content="Klorix Blog, by Klorix Tech, delivers independent U.S., UK, and European breaking news, markets, technology, AI, health, science, and daily video briefings."
     />
     <meta
       name="keywords"
-      content="US news, Europe news, UK news, Wall Street, global markets, tech and AI, business, policy, finance, science, Klorix Blog, Klorix Tech"
+      content="US news, Europe news, UK news, Wall Street, global markets, tech and AI, EU AI Act, business, Washington politics, health news, science, Klorix Blog, Klorix Tech"
     />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot-news"
+      content="index, follow, max-image-preview:large, max-snippet:-1"
+    />
     <meta name="author" content="Klorix Blog Editorial Desk · Klorix Tech" />
+    <meta name="publisher" content="Klorix Tech" />
     <meta name="theme-color" content="#0F2942" />
-    <meta name="google-site-verification" content="" id="gsc-verification-meta" />
+    <meta name="application-name" content="Klorix Blog" />
+    <meta name="apple-mobile-web-app-title" content="Klorix Blog" />
+    <meta name="google-site-verification" content="TqxfFgXupvjnvXV6-XITLLp6bE_EKGjFnFRlOKr3RQ8" id="gsc-verification-meta" />
+
+    <!-- Brand Favicon & Feeds -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="canonical" href="https://klorix-blog.vercel.app/" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Klorix Blog RSS Feed"
+      href="https://klorix-blog.vercel.app/rss.xml"
+    />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
     <!-- Tier-1 Regional Targeting (U.S., UK, Canada, Australia, Europe) -->
     <link rel="alternate" hreflang="en-US" href="https://klorix-blog.vercel.app/" />
@@ -28,19 +50,37 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:locale:alternate" content="en_CA" />
+    <meta property="og:locale:alternate" content="en_AU" />
     <meta property="og:site_name" content="Klorix Blog" />
+    <meta property="og:url" content="https://klorix-blog.vercel.app/" />
     <meta property="og:title" content="Klorix Blog — U.S., Europe &amp; Global News, Markets &amp; AI" />
     <meta
       property="og:description"
-      content="Independent U.S., UK, and European breaking news, markets, technology, AI, policy analysis, and daily video briefings by Klorix Tech."
+      content="Independent U.S., UK, and European breaking news, markets, technology, AI, health, science, and daily video briefings by Klorix Tech."
+    />
+    <meta
+      property="og:image"
+      content="https://klorix-blog.vercel.app/images/hero_us_economy_1798134244201.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta
+      property="og:image:alt"
+      content="Klorix Blog — U.S., Europe &amp; Global Newsroom"
     />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@klorixblog" />
     <meta name="twitter:title" content="Klorix Blog — U.S., Europe &amp; Global News, Markets &amp; AI" />
     <meta
       name="twitter:description"
-      content="Independent U.S., UK, and European breaking news, markets, technology, AI, policy analysis, and daily video briefings by Klorix Tech."
+      content="Independent U.S., UK, and European breaking news, markets, technology, AI, health, science, and daily video briefings by Klorix Tech."
+    />
+    <meta
+      name="twitter:image"
+      content="https://klorix-blog.vercel.app/images/hero_us_economy_1798134244201.jpg"
     />
 
     <!-- Editorial Typography (Playfair Display + Plus Jakarta Sans + IBM Plex Mono) -->
@@ -51,19 +91,54 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data (JSON-LD NewsMediaOrganization) -->
+    <!-- Structured Data (JSON-LD @graph: NewsMediaOrganization + WebSite) -->
     <script type="application/ld+json" id="klorix-jsonld">
       {
         "@context": "https://schema.org",
-        "@type": "NewsMediaOrganization",
-        "name": "Klorix Blog",
-        "url": "https://klorix-blog.vercel.app",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Klorix Tech"
-        },
-        "areaServed": ["US", "GB", "CA", "AU", "DE", "NL", "CH", "FR", "EU"],
-        "description": "Independent U.S., UK, and European news, markets, technology, policy analysis, and daily video briefings."
+        "@graph": [
+          {
+            "@type": "NewsMediaOrganization",
+            "@id": "https://klorix-blog.vercel.app/#organization",
+            "name": "Klorix Blog",
+            "alternateName": "Klorix Tech Newsroom",
+            "url": "https://klorix-blog.vercel.app",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://klorix-blog.vercel.app/favicon.svg"
+            },
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Klorix Tech"
+            },
+            "publishingPrinciples": "https://klorix-blog.vercel.app/?view=editorial",
+            "correctionsPolicy": "https://klorix-blog.vercel.app/?view=corrections",
+            "ethicsPolicy": "https://klorix-blog.vercel.app/?view=editorial",
+            "masthead": "https://klorix-blog.vercel.app/?view=masthead",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "editorial",
+              "email": "klorixtech@gmail.com",
+              "availableLanguage": ["English"]
+            },
+            "areaServed": ["US", "GB", "CA", "AU", "DE", "NL", "CH", "FR", "EU"],
+            "description": "Independent U.S., UK, and European news, markets, technology, AI, health, science, and daily video briefings."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://klorix-blog.vercel.app/#website",
+            "url": "https://klorix-blog.vercel.app",
+            "name": "Klorix Blog",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://klorix-blog.vercel.app/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://klorix-blog.vercel.app/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
       }
     </script>
   </head>

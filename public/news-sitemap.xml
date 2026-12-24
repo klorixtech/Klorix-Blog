@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=us-markets-pivotal-rate-cycle-global-capital</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T13:15:00Z</news:publication_date>
+      <news:title>U.S. Markets Brace for a Pivotal Rate Cycle as Global Capital Shifts Toward American Assets</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=ecb-bank-of-england-2027-rate-outlook</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T16:40:00Z</news:publication_date>
+      <news:title>ECB and Bank of England Signal Measured Rate Path as European Services Inflation Cools</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=eu-ai-act-us-enterprise-governance-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T15:50:00Z</news:publication_date>
+      <news:title>Brussels and Washington Align Enterprise AI Audit Standards Ahead of 2027 Deadlines</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=us-instant-payments-fednow-fintech-adoption</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T14:55:00Z</news:publication_date>
+      <news:title>U.S. Instant Bank Payments Accelerate as Retailers and Fintechs Cut Card Settlement Delays</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=metabolic-therapeutics-us-europe-clinical-expansion</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T14:20:00Z</news:publication_date>
+      <news:title>Next-Wave Metabolic Therapies Expand Into Cardiovascular and Liver Trials Across U.S. and Europe</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=hollywood-streaming-bundles-global-production-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T12:40:00Z</news:publication_date>
+      <news:title>Streaming Giants Double Down on Live Sports and Bundled Plans as Studio Budgets Stabilize</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=commercial-space-launch-cadence-orbital-broadband</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T11:55:00Z</news:publication_date>
+      <news:title>Commercial Launch Cadence Breaks Records as Orbital Broadband Links Reach Rural North America and Europe</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=america-next-gen-data-centers-power-demand</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T11:30:00Z</news:publication_date>
+      <news:title>Inside America’s Next-Generation Data Centers Racing to Match Rising Cloud Power Demand</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=washington-advances-trade-infrastructure-framework</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T09:45:00Z</news:publication_date>
+      <news:title>Washington Advances New Trade &amp; Infrastructure Framework Focused on Allied Supply Chains</news:title>
+    </news:news>
+  </url>
+</urlset>

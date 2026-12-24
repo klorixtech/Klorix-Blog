@@ -1,0 +1,4 @@
+# Klorix Blog (Klorix Tech) — Authorized Digital Sellers
+# Add your Google AdSense line once approved, e.g.:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Add any Adsterra sellers.json entries provided by your account manager below.

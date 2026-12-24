@@ -154,6 +154,17 @@ async function requireAdminAuth(
 // ---------------------------------------------------------------------------
 // Input validation schemas & AI Newsroom Generator
 // ---------------------------------------------------------------------------
+const ALLOWED_ARTICLE_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-helium',
+  'gemini-3.5-flash',
+  'gemini-3-flash-preview',
+  'gemini-3.7-flash',
+  'gemini-3.6-flash',
+] as const;
+
 const generateSchema = z.object({
   category: z
     .enum([
@@ -170,6 +181,12 @@ const generateSchema = z.object({
   topic: z.string().trim().max(240).optional(),
   tone: z.enum(['Breaking News', 'In-Depth Analysis', 'Explainer']).default('In-Depth Analysis'),
   length: z.enum(['concise', 'standard', 'longform']).default('standard'),
+  model: z.enum(ALLOWED_ARTICLE_MODELS).default('gemini-3.5-flash-lite'),
+  excludeTitles: z.array(z.string().trim().max(200)).max(60).optional(),
+});
+
+const testConnectionSchema = z.object({
+  model: z.enum(ALLOWED_ARTICLE_MODELS).default('gemini-3.5-flash-lite'),
 });
 
 interface GroundedSource {
@@ -210,32 +227,60 @@ async function generateNewsArticle(params: z.infer<typeof generateSchema>) {
 
   const topicInstruction = params.topic
     ? `Focus specifically on: "${params.topic}".`
-    : `Choose the single most significant, high-interest recent development in ${params.category} relevant to readers in the United States, UK, Canada, and Europe.`;
+    : `Research and pick ONE trending, high-search-interest recent development in ${params.category} that readers in the United States, UK, Canada, and Europe are actively searching for right now.`;
+
+  const excludeBlock =
+    params.excludeTitles && params.excludeTitles.length > 0
+      ? `\nDO NOT repeat or closely duplicate any of these already-published headlines:\n- ${params.excludeTitles.slice(0, 30).join('\n- ')}`
+      : '';
 
   const systemInstruction = `You are a senior editor and investigative journalist at Klorix Blog (published by Klorix Tech), an authoritative U.S., European, and global digital newsroom.
 Write strictly in crisp, objective, high-credibility English tailored for Tier-1 readers in the United States, UK, Canada, Australia, and Western Europe.
-Verify current facts using Google Search grounding before writing. Never fabricate quotes, statistics, or URLs.
+Optimize naturally for Google Search, Google News, and Google Discover: clear intent-matching headline, concise meta description, strong H2 subheadings, and authoritative context.
+Never fabricate quotes, statistics, or URLs.
 Return ONLY a valid JSON object (no markdown commentary outside JSON) with these exact string/array keys:
 {
   "title": "Compelling broadsheet headline (55-85 chars, high-intent US/Europe SEO friendly)",
-  "excerpt": "Concise deck summarizing the key takeaway (130-160 chars, ideal for meta description)",
-  "content": "Multi-paragraph article (${wordTarget} words). Separate paragraphs with double newlines. Use '## Subheading' for 2-3 clear section breaks. Include factual context and U.S./European economic or policy impact.",
+  "excerpt": "Concise deck summarizing the key takeaway (130-158 chars, ideal for meta description)",
+  "content": "Multi-paragraph article (${wordTarget} words). Separate paragraphs with double newlines. Use '## Subheading' for 2-4 clear SEO section breaks. Include factual context and U.S./European economic or policy impact.",
   "pullQuote": "One sharp analytical takeaway sentence (max 140 chars)",
   "author": "Realistic staff desk name, e.g. Klorix Washington Desk or Klorix Global Markets Desk",
   "readTime": "e.g. 5 min read",
   "tags": ["tag1", "tag2", "tag3", "tag4"],
-  "seoTitle": "SEO title tag under 60 chars",
+  "seoTitle": "SEO title tag strictly under 60 chars",
   "seoDescription": "Meta description 120-158 chars",
   "seoKeywords": "comma, separated, high-intent, us, europe, keywords"
 }`;
 
-  const interaction = await ai.interactions.create({
-    model: 'gemini-helium',
-    system_instruction: systemInstruction,
-    input: `Category: ${params.category}\nFormat: ${params.tone}\n${topicInstruction}\nTarget word count: ${wordTarget} words.`,
-    tools: [{ type: 'google_search' }],
-    store: false,
-  });
+  const promptInput = `Category: ${params.category}\nFormat: ${params.tone}\n${topicInstruction}\nTarget word count: ${wordTarget} words.${excludeBlock}`;
+
+  let interaction;
+  try {
+    interaction = await ai.interactions.create({
+      model: params.model,
+      system_instruction: systemInstruction,
+      input: promptInput,
+      tools: [{ type: 'google_search' }],
+      store: false,
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message.toLowerCase() : '';
+    // If a lightweight model rejects google_search tool specifically, retry text-only without hiding auth/quota errors
+    if (
+      msg.includes('tool') ||
+      msg.includes('google_search') ||
+      msg.includes('unsupported')
+    ) {
+      interaction = await ai.interactions.create({
+        model: params.model,
+        system_instruction: systemInstruction,
+        input: promptInput,
+        store: false,
+      });
+    } else {
+      throw err;
+    }
+  }
 
   const rawText = interaction.output_text || '';
   if (!rawText) {
@@ -293,6 +338,7 @@ Return ONLY a valid JSON object (no markdown commentary outside JSON) with these
     isBreaking: params.tone === 'Breaking News',
     isAiGenerated: true,
     sources: Array.from(sourcesMap.values()).slice(0, 8),
+    modelUsed: params.model,
   };
 }
 
@@ -331,6 +377,45 @@ app.get('/api/visitor-geo', (req, res) => {
     region: region || null,
     city: city && city !== '?' ? city : null,
   });
+});
+
+app.post('/api/ai/test-connection', requireAdminAuth, async (req, res) => {
+  const parsed = testConnectionSchema.safeParse(req.body || {});
+  if (!parsed.success) {
+    res.status(400).json({ connected: false, error: 'Invalid model selected.' });
+    return;
+  }
+  const startedAt = Date.now();
+  try {
+    const ai = getGeminiClient();
+    const interaction = await ai.interactions.create({
+      model: parsed.data.model,
+      input: 'Reply with OK only.',
+      store: false,
+    });
+    const latencyMs = Date.now() - startedAt;
+    res.json({
+      connected: true,
+      model: parsed.data.model,
+      latencyMs,
+      reply: (interaction.output_text || 'OK').trim().slice(0, 40),
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Connection test failed.';
+    const lower = message.toLowerCase();
+    const status =
+      lower.includes('api_key') || lower.includes('permission_denied') || lower.includes('gemini_api_key')
+        ? 503
+        : lower.includes('quota') || lower.includes('429') || lower.includes('resource_exhausted')
+        ? 429
+        : 500;
+    res.status(status).json({
+      connected: false,
+      model: parsed.data.model,
+      latencyMs: Date.now() - startedAt,
+      error: message,
+    });
+  }
 });
 
 app.post('/api/ai/generate-article', requireAdminAuth, async (req, res) => {

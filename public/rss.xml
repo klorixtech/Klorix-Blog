@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Klorix Blog — U.S., Europe &amp; Global News</title>
+    <link>https://klorix-blog.vercel.app/</link>
+    <description>Independent U.S., UK, and European breaking news, markets, technology, AI, health, science, and daily video briefings by Klorix Tech.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <atom:link href="https://klorix-blog.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>ECB and Bank of England Signal Measured Rate Path as European Services Inflation Cools</title>
+      <link>https://klorix-blog.vercel.app/?article=ecb-bank-of-england-2027-rate-outlook</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=ecb-bank-of-england-2027-rate-outlook</guid>
+      <pubDate>Thu, 24 Dec 2026 16:40:00 GMT</pubDate>
+      <category>World</category>
+      <description>Policymakers in Frankfurt and London point to moderating wage settlements and steady consumer activity as European bond markets reprice 2027 rate expectations.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_europe_central_bank_1798137056043.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Brussels and Washington Align Enterprise AI Audit Standards Ahead of 2027 Deadlines</title>
+      <link>https://klorix-blog.vercel.app/?article=eu-ai-act-us-enterprise-governance-2027</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=eu-ai-act-us-enterprise-governance-2027</guid>
+      <pubDate>Thu, 24 Dec 2026 15:50:00 GMT</pubDate>
+      <category>Tech &amp; AI</category>
+      <description>Transatlantic regulators outline shared model safety documentation so multinational software firms can meet EU AI Act and U.S. compliance rules simultaneously.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_eu_ai_governance_1798137056796.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>U.S. Instant Bank Payments Accelerate as Retailers and Fintechs Cut Card Settlement Delays</title>
+      <link>https://klorix-blog.vercel.app/?article=us-instant-payments-fednow-fintech-adoption</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=us-instant-payments-fednow-fintech-adoption</guid>
+      <pubDate>Thu, 24 Dec 2026 14:55:00 GMT</pubDate>
+      <category>Business</category>
+      <description>Regional banks, payroll platforms, and U.S. merchants expand real-time account-to-account rails to lower processing costs and deliver immediate funds.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_us_fintech_payments_1798137057237.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Next-Wave Metabolic Therapies Expand Into Cardiovascular and Liver Trials Across U.S. and Europe</title>
+      <link>https://klorix-blog.vercel.app/?article=metabolic-therapeutics-us-europe-clinical-expansion</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=metabolic-therapeutics-us-europe-clinical-expansion</guid>
+      <pubDate>Thu, 24 Dec 2026 14:20:00 GMT</pubDate>
+      <category>Health</category>
+      <description>Late-stage clinical studies are widening the scope of next-generation peptide medicines beyond diabetes and weight management into heart and metabolic health.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_health_biotech_1798137055488.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>U.S. Markets Brace for a Pivotal Rate Cycle as Global Capital Shifts Toward American Assets</title>
+      <link>https://klorix-blog.vercel.app/?article=us-markets-pivotal-rate-cycle-global-capital</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=us-markets-pivotal-rate-cycle-global-capital</guid>
+      <pubDate>Thu, 24 Dec 2026 13:15:00 GMT</pubDate>
+      <category>Business</category>
+      <description>Institutional investors in New York, London, and Tokyo are rebalancing portfolios toward U.S. Treasury debt and domestic industrial equities ahead of key Federal Reserve guidance.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/hero_us_economy_1798134244201.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Streaming Giants Double Down on Live Sports and Bundled Plans as Studio Budgets Stabilize</title>
+      <link>https://klorix-blog.vercel.app/?article=hollywood-streaming-bundles-global-production-2027</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=hollywood-streaming-bundles-global-production-2027</guid>
+      <pubDate>Thu, 24 Dec 2026 12:40:00 GMT</pubDate>
+      <category>Entertainment</category>
+      <description>Major Hollywood and UK studios shift focus toward profitable subscriber retention, ad-supported tiers, and global live event rights.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_hollywood_streaming_1798137056481.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Commercial Launch Cadence Breaks Records as Orbital Broadband Links Reach Rural North America and Europe</title>
+      <link>https://klorix-blog.vercel.app/?article=commercial-space-launch-cadence-orbital-broadband</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=commercial-space-launch-cadence-orbital-broadband</guid>
+      <pubDate>Thu, 24 Dec 2026 11:55:00 GMT</pubDate>
+      <category>Science</category>
+      <description>Reusable rockets and direct-to-device satellite payloads are expanding high-speed connectivity to underserved rural communities and maritime corridors.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_space_satellites_1798137060527.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Inside America’s Next-Generation Data Centers Racing to Match Rising Cloud Power Demand</title>
+      <link>https://klorix-blog.vercel.app/?article=america-next-gen-data-centers-power-demand</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=america-next-gen-data-centers-power-demand</guid>
+      <pubDate>Thu, 24 Dec 2026 11:30:00 GMT</pubDate>
+      <category>Tech &amp; AI</category>
+      <description>From Northern Virginia to Texas and Ohio, hyperscale operators are redesigning cooling architecture and signing direct clean-energy contracts to keep AI clusters online.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_ai_data_center_1798134240682.jpg" medium="image" width="1200" height="675"/>
+    </item>
+  </channel>
+</rss>

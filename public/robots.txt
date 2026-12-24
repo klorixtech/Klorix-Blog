@@ -2,4 +2,17 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://klorix-blog.vercel.app/sitemap.xml
+Sitemap: https://klorix-blog.vercel.app/news-sitemap.xml

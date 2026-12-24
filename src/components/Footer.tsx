@@ -85,10 +85,28 @@ export function Footer({ onNavigate, onSelectCategory }: FooterProps) {
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigate('masthead')}
+                  className="hover:text-[#0F2942] dark:hover:text-white hover:underline"
+                >
+                  Masthead
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigate('editorial')}
                   className="hover:text-[#0F2942] dark:hover:text-white hover:underline"
                 >
                   Editorial Policy
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('corrections')}
+                  className="hover:text-[#0F2942] dark:hover:text-white hover:underline"
+                >
+                  Corrections
                 </button>
               </li>
               <li>
@@ -153,6 +171,26 @@ export function Footer({ onNavigate, onSelectCategory }: FooterProps) {
                   className="hover:text-[#0F2942] dark:hover:text-white hover:underline"
                 >
                   XML Sitemap
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/news-sitemap.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#0F2942] dark:hover:text-white hover:underline"
+                >
+                  Google News Sitemap
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/rss.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#0F2942] dark:hover:text-white hover:underline"
+                >
+                  RSS Feed
                 </a>
               </li>
               <li>

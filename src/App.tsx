@@ -16,11 +16,14 @@ import { AdminPanel } from './components/admin/AdminPanel';
 import { AuthModal } from './components/AuthModal';
 import { VideoModal } from './components/VideoModal';
 import { Footer } from './components/Footer';
+import { applySeoMetadata } from './lib/seo';
 import { Article, NewsCategory, VideoBriefing } from './types/blog';
 
 const INFO_PAGE_IDS: InfoPageId[] = [
   'about',
+  'masthead',
   'editorial',
+  'corrections',
   'contact',
   'privacy',
   'terms',
@@ -30,11 +33,23 @@ const INFO_PAGE_IDS: InfoPageId[] = [
 const ALL_VIEWS: AppView[] = ['news', 'videos', 'saved', 'admin', ...INFO_PAGE_IDS];
 
 function KlorixShell() {
-  const { articles, user, isAdmin, authReady, isDark, toggleDark, trackPageView, branding } = useBlog();
+  const {
+    articles,
+    videos,
+    seo,
+    user,
+    isAdmin,
+    authReady,
+    isDark,
+    toggleDark,
+    trackPageView,
+    branding,
+  } = useBlog();
 
   const [activeView, setActiveView] = useState<AppView>('news');
   const [selectedCategory, setSelectedCategory] = useState<NewsCategory>('Top Stories');
   const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(null);
+  const [initialSearchQuery, setInitialSearchQuery] = useState<string>('');
   const [activeVideo, setActiveVideo] = useState<VideoBriefing | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -46,7 +61,11 @@ function KlorixShell() {
     const slug = params.get('article');
     const cat = params.get('category') as NewsCategory | null;
     const view = params.get('view') as AppView | null;
+    const q = params.get('q');
 
+    if (q) {
+      setInitialSearchQuery(q);
+    }
     if (slug) {
       setSelectedArticleSlug(slug);
       setActiveView('news');
@@ -87,6 +106,16 @@ function KlorixShell() {
   const activeArticle: Article | null = selectedArticleSlug
     ? articles.find((a) => a.slug === selectedArticleSlug) || null
     : null;
+
+  // Keep page <title>, canonical, OpenGraph, robots, and JSON-LD synced across every view
+  useEffect(() => {
+    if (activeArticle) return;
+    applySeoMetadata(seo, branding, null, {
+      view: activeView,
+      category: selectedCategory,
+      videos,
+    });
+  }, [seo, branding, activeView, selectedCategory, activeArticle, videos]);
 
   const navigate = (view: AppView) => {
     if (view === 'admin' && !isAdmin) return;
@@ -261,6 +290,7 @@ function KlorixShell() {
             onWatchVideo={(v) => setActiveVideo(v)}
             onOpenVideosPage={() => navigate('videos')}
             showSavedOnly={activeView === 'saved'}
+            initialSearchQuery={initialSearchQuery}
           />
         )}
       </div>

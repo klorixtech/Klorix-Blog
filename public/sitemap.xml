@@ -1,78 +1,232 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://klorix-blog.vercel.app/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=U.S.+News</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=World</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Business</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Tech+%26+AI</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Politics</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Science</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Health</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?category=Entertainment</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=videos</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=about</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?view=masthead</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=editorial</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?view=corrections</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=contact</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=privacy</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=terms</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=cookies</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=us-markets-pivotal-rate-cycle-global-capital</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/hero_us_economy_1798134244201.jpg</image:loc>
+      <image:title>U.S. Markets Brace for a Pivotal Rate Cycle as Global Capital Shifts Toward American Assets</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=ecb-bank-of-england-2027-rate-outlook</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_europe_central_bank_1798137056043.jpg</image:loc>
+      <image:title>ECB and Bank of England Signal Measured Rate Path as European Services Inflation Cools</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=eu-ai-act-us-enterprise-governance-2027</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_eu_ai_governance_1798137056796.jpg</image:loc>
+      <image:title>Brussels and Washington Align Enterprise AI Audit Standards Ahead of 2027 Deadlines</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=us-instant-payments-fednow-fintech-adoption</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_us_fintech_payments_1798137057237.jpg</image:loc>
+      <image:title>U.S. Instant Bank Payments Accelerate as Retailers and Fintechs Cut Card Settlement Delays</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=metabolic-therapeutics-us-europe-clinical-expansion</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_health_biotech_1798137055488.jpg</image:loc>
+      <image:title>Next-Wave Metabolic Therapies Expand Into Cardiovascular and Liver Trials Across U.S. and Europe</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=hollywood-streaming-bundles-global-production-2027</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_hollywood_streaming_1798137056481.jpg</image:loc>
+      <image:title>Streaming Giants Double Down on Live Sports and Bundled Plans as Studio Budgets Stabilize</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=commercial-space-launch-cadence-orbital-broadband</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_space_satellites_1798137060527.jpg</image:loc>
+      <image:title>Commercial Launch Cadence Breaks Records as Orbital Broadband Links Reach Rural North America and Europe</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=america-next-gen-data-centers-power-demand</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_ai_data_center_1798134240682.jpg</image:loc>
+      <image:title>Inside America’s Next-Generation Data Centers Racing to Match Rising Cloud Power Demand</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=washington-advances-trade-infrastructure-framework</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_capitol_diplomacy_1798134241853.jpg</image:loc>
+      <image:title>Washington Advances New Trade &amp; Infrastructure Framework Focused on Allied Supply Chains</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=global-freight-corridors-automated-terminals</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_global_shipping_1798134243364.jpg</image:loc>
+      <image:title>Global Freight Corridors Adapt as Automated Terminals Trim Container Dwell Times</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=western-states-record-grid-battery-capacity</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_clean_energy_1798134242198.jpg</image:loc>
+      <image:title>Western States Add Record Grid-Scale Battery Capacity Alongside Desert Solar Arrays</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=american-labs-rapid-genomic-screening</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/news_science_lab_1798134242568.jpg</image:loc>
+      <image:title>American Research Labs Accelerate Rapid Genomic Screening for Early Disease Detection</image:title>
+    </image:image>
   </url>
 </urlset>
