@@ -175,7 +175,19 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
         stored.googleSiteVerification || DEFAULT_SEO.googleSiteVerification,
     };
   });
-  const [ads, setAds] = useState<AdSettings>(() => readLocal('ads', DEFAULT_ADS));
+  const [ads, setAds] = useState<AdSettings>(() => {
+    const stored = readLocal<Partial<AdSettings>>('ads', DEFAULT_ADS);
+    return {
+      ...DEFAULT_ADS,
+      ...stored,
+      adsterraDirectLink: stored.adsterraDirectLink || DEFAULT_ADS.adsterraDirectLink,
+      adsterraNativeScriptSrc:
+        stored.adsterraNativeScriptSrc ?? DEFAULT_ADS.adsterraNativeScriptSrc,
+      adsterraNativeContainerId:
+        stored.adsterraNativeContainerId ?? DEFAULT_ADS.adsterraNativeContainerId,
+      adsterraSocialBarSrc: stored.adsterraSocialBarSrc ?? DEFAULT_ADS.adsterraSocialBarSrc,
+    };
+  });
   const [automation, setAutomation] = useState<AutomationSettings>(() => readLocal('automation', DEFAULT_AUTOMATION));
   const [analyticsEvents, setAnalyticsEvents] = useState<AnalyticsEvent[]>(() => readLocal('analytics', []));
   const [usersList, setUsersList] = useState<UserProfile[]>([]);

@@ -83,8 +83,11 @@ export interface AdSettings {
   inArticleSlotId: string;
   sidebarSlotId: string;
   footerSlotId: string;
-  // Adsterra (Direct/Smartlink + sandboxed HTTPS banner URLs)
+  // Adsterra (Direct/Smartlink, Native Banner, Social Bar, sandboxed HTTPS banner URLs)
   adsterraDirectLink: string;
+  adsterraNativeScriptSrc?: string;
+  adsterraNativeContainerId?: string;
+  adsterraSocialBarSrc?: string;
   adsterraHeaderBannerUrl: string;
   adsterraInArticleBannerUrl: string;
   adsterraSidebarBannerUrl: string;

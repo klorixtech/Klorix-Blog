@@ -2,14 +2,113 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://klorix-blog.vercel.app/?article=us-markets-pivotal-rate-cycle-global-capital</loc>
+    <loc>https://klorix-blog.vercel.app/?article=high-yield-savings-vs-treasury-bills-2027</loc>
     <news:news>
       <news:publication>
         <news:name>Klorix Blog</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T13:15:00Z</news:publication_date>
-      <news:title>U.S. Markets Brace for a Pivotal Rate Cycle as Global Capital Shifts Toward American Assets</news:title>
+      <news:publication_date>2026-12-27T03:30:00.000Z</news:publication_date>
+      <news:title>High-Yield Savings Accounts vs. U.S. Treasury Bills: Where American Households Are Parking Cash in 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=us-tax-bracket-401k-retirement-updates-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T02:15:00.000Z</news:publication_date>
+      <news:title>2027 U.S. Tax Bracket, Standard Deduction, and 401(k) Contribution Updates Explained</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=us-mortgage-rates-first-time-homebuyer-programs-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T22:40:00.000Z</news:publication_date>
+      <news:title>U.S. Mortgage Rates and First-Time Homebuyer Assistance Programs Shaping the 2027 Market</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=protect-against-ai-voice-scams-identity-theft-us</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T19:10:00.000Z</news:publication_date>
+      <news:title>Defending Against AI Voice Scams and Identity Theft: A Practical U.S. Consumer Checklist</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=american-small-businesses-practical-ai-workflows</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T16:00:00.000Z</news:publication_date>
+      <news:title>How American Small Businesses Are Using Practical AI Workflows to Save Hours Each Week</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=us-hybrid-remote-job-market-skills-salary-trends</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:30:00.000Z</news:publication_date>
+      <news:title>U.S. Hybrid &amp; Remote Job Market Trends: High-Demand Skills and Salary Shifts to Watch</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=heat-pumps-smart-thermostats-energy-tax-credits-us</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T21:15:00.000Z</news:publication_date>
+      <news:title>Heat Pumps, Smart Thermostats, and Federal Tax Credits: Cutting Winter Utility Bills in America</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=cardiologists-sleep-hydration-heart-health-habits</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T17:40:00.000Z</news:publication_date>
+      <news:title>Evidence-Backed Sleep, Hydration, and Heart-Health Habits U.S. Cardiologists Prioritize</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=us-travelers-etias-uk-eta-biometric-border-rules</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T14:20:00.000Z</news:publication_date>
+      <news:title>New Digital Border Rules: What U.S. Travelers Need to Know About ETIAS, UK ETA, and Biometric Gates</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=trimming-monthly-streaming-cable-bills-us-guide</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T10:45:00.000Z</news:publication_date>
+      <news:title>Trimming Monthly Streaming and Cable Bills: How U.S. Households Build Leaner Entertainment Bundles</news:title>
     </news:news>
   </url>
   <url>
@@ -19,7 +118,7 @@
         <news:name>Klorix Blog</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T16:40:00Z</news:publication_date>
+      <news:publication_date>2026-12-24T16:40:00.000Z</news:publication_date>
       <news:title>ECB and Bank of England Signal Measured Rate Path as European Services Inflation Cools</news:title>
     </news:news>
   </url>
@@ -30,7 +129,7 @@
         <news:name>Klorix Blog</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T15:50:00Z</news:publication_date>
+      <news:publication_date>2026-12-24T15:50:00.000Z</news:publication_date>
       <news:title>Brussels and Washington Align Enterprise AI Audit Standards Ahead of 2027 Deadlines</news:title>
     </news:news>
   </url>
@@ -41,7 +140,7 @@
         <news:name>Klorix Blog</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T14:55:00Z</news:publication_date>
+      <news:publication_date>2026-12-24T14:55:00.000Z</news:publication_date>
       <news:title>U.S. Instant Bank Payments Accelerate as Retailers and Fintechs Cut Card Settlement Delays</news:title>
     </news:news>
   </url>
@@ -52,8 +151,19 @@
         <news:name>Klorix Blog</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T14:20:00Z</news:publication_date>
+      <news:publication_date>2026-12-24T14:20:00.000Z</news:publication_date>
       <news:title>Next-Wave Metabolic Therapies Expand Into Cardiovascular and Liver Trials Across U.S. and Europe</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=us-markets-pivotal-rate-cycle-global-capital</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T13:15:00.000Z</news:publication_date>
+      <news:title>U.S. Markets Brace for a Pivotal Rate Cycle as Global Capital Shifts Toward American Assets</news:title>
     </news:news>
   </url>
   <url>
@@ -63,7 +173,7 @@
         <news:name>Klorix Blog</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T12:40:00Z</news:publication_date>
+      <news:publication_date>2026-12-24T12:40:00.000Z</news:publication_date>
       <news:title>Streaming Giants Double Down on Live Sports and Bundled Plans as Studio Budgets Stabilize</news:title>
     </news:news>
   </url>
@@ -74,7 +184,7 @@
         <news:name>Klorix Blog</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T11:55:00Z</news:publication_date>
+      <news:publication_date>2026-12-24T11:55:00.000Z</news:publication_date>
       <news:title>Commercial Launch Cadence Breaks Records as Orbital Broadband Links Reach Rural North America and Europe</news:title>
     </news:news>
   </url>
@@ -85,7 +195,7 @@
         <news:name>Klorix Blog</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T11:30:00Z</news:publication_date>
+      <news:publication_date>2026-12-24T11:30:00.000Z</news:publication_date>
       <news:title>Inside America’s Next-Generation Data Centers Racing to Match Rising Cloud Power Demand</news:title>
     </news:news>
   </url>
@@ -96,8 +206,41 @@
         <news:name>Klorix Blog</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T09:45:00Z</news:publication_date>
+      <news:publication_date>2026-12-24T09:45:00.000Z</news:publication_date>
       <news:title>Washington Advances New Trade &amp; Infrastructure Framework Focused on Allied Supply Chains</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=global-freight-corridors-automated-terminals</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T18:20:00.000Z</news:publication_date>
+      <news:title>Global Freight Corridors Adapt as Automated Terminals Trim Container Dwell Times</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=western-states-record-grid-battery-capacity</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T14:10:00.000Z</news:publication_date>
+      <news:title>Western States Add Record Grid-Scale Battery Capacity Alongside Desert Solar Arrays</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=american-labs-rapid-genomic-screening</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T09:05:00.000Z</news:publication_date>
+      <news:title>American Research Labs Accelerate Rapid Genomic Screening for Early Disease Detection</news:title>
     </news:news>
   </url>
 </urlset>

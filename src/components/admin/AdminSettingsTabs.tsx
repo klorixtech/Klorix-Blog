@@ -449,10 +449,10 @@ export function AdminAdsTab() {
         {showAdsterra && (
           <div className="space-y-4">
             <h3 className="font-serif text-lg font-bold text-[#0F1419] dark:text-white">
-              Adsterra Units
+              Adsterra Units (SEO-Safe Public Only)
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Paste your Adsterra <strong>Direct Link (Smartlink)</strong> or <strong>HTTPS Banner Embed URLs</strong>. Banner URLs load inside sandboxed iframes for safe performance. For full-page Popunder or Social Bar scripts, you can paste the script tag inside <code className="font-mono">index.html</code> right before pushing to GitHub &amp; Vercel.
+              Manage your <strong>Smartlink</strong>, <strong>Native Banner (4:1)</strong>, <strong>Social Bar</strong>, or <strong>HTTPS Banner Embed URLs</strong>. Ads load strictly on public reader pages and never appear inside the Admin Panel. Aggressive Popunder scripts are intentionally omitted to protect Google ranking, Core Web Vitals, and future AdSense approval.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="md:col-span-2">
@@ -462,7 +462,40 @@ export function AdminAdsTab() {
                 <input
                   value={form.adsterraDirectLink || ''}
                   onChange={(e) => setForm({ ...form, adsterraDirectLink: e.target.value })}
-                  placeholder="https://www.profitablegatecpm.com/..."
+                  placeholder="https://araplhn.org/..."
+                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  Native Banner Script URL (https://...)
+                </label>
+                <input
+                  value={form.adsterraNativeScriptSrc || ''}
+                  onChange={(e) => setForm({ ...form, adsterraNativeScriptSrc: e.target.value })}
+                  placeholder="https://bauval.org/21/..."
+                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  Native Banner Container ID
+                </label>
+                <input
+                  value={form.adsterraNativeContainerId || ''}
+                  onChange={(e) => setForm({ ...form, adsterraNativeContainerId: e.target.value })}
+                  placeholder="container-..."
+                  className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                  Social Bar Script URL (https://... · Public pages only)
+                </label>
+                <input
+                  value={form.adsterraSocialBarSrc || ''}
+                  onChange={(e) => setForm({ ...form, adsterraSocialBarSrc: e.target.value })}
+                  placeholder="https://bauval.org/14/..."
                   className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-[#E2E6EC] dark:border-[#222C3A] rounded-md font-mono"
                 />
               </div>

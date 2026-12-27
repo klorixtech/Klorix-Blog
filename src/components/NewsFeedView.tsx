@@ -395,6 +395,9 @@ export function NewsFeedView({
                 </div>
               )}
 
+              {/* Non-intrusive Native Banner (4:1) between feature cards and chronological wire */}
+              {feedList.length > 0 && <AdSlotBanner slot="inArticle" />}
+
               {/* Tier 3: Latest Chronological Wire */}
               {feedList.length > 0 && (
                 <section className="pt-2">

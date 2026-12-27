@@ -12,6 +12,7 @@ import { ArticleDetailView } from './components/ArticleDetailView';
 import { VideosPageView } from './components/VideosPageView';
 import { InfoPageId, InfoPagesView } from './components/InfoPagesView';
 import { CookieConsent } from './components/CookieConsent';
+import { AdsterraSocialBar } from './components/AdSlotBanner';
 import { AdminPanel } from './components/admin/AdminPanel';
 import { AuthModal } from './components/AuthModal';
 import { VideoModal } from './components/VideoModal';
@@ -302,6 +303,8 @@ function KlorixShell() {
       {activeView !== 'admin' && (
         <CookieConsent onOpenPolicy={(p) => navigate(p)} />
       )}
+
+      <AdsterraSocialBar disabled={activeView === 'admin'} />
 
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
       <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />

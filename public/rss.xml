@@ -3,17 +3,107 @@
   <channel>
     <title>Klorix Blog — U.S., Europe &amp; Global News</title>
     <link>https://klorix-blog.vercel.app/</link>
-    <description>Independent U.S., UK, and European breaking news, markets, technology, AI, health, science, and daily video briefings by Klorix Tech.</description>
+    <description>Klorix Blog, by Klorix Tech, delivers independent U.S., UK, and European breaking news, markets, technology, AI, health, science, and daily video briefings.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 17:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 12:44:13 GMT</lastBuildDate>
     <atom:link href="https://klorix-blog.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>High-Yield Savings Accounts vs. U.S. Treasury Bills: Where American Households Are Parking Cash in 2027</title>
+      <link>https://klorix-blog.vercel.app/?article=high-yield-savings-vs-treasury-bills-2027</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=high-yield-savings-vs-treasury-bills-2027</guid>
+      <pubDate>Sun, 27 Dec 2026 03:30:00 GMT</pubDate>
+      <category>Business</category>
+      <description>With interest rates shifting gradually, U.S. savers are comparing FDIC-insured high-yield savings accounts against state-tax-exempt Treasury bills for emergency funds and short-term goals.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/us_treasury_savings_1798375073061.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>2027 U.S. Tax Bracket, Standard Deduction, and 401(k) Contribution Updates Explained</title>
+      <link>https://klorix-blog.vercel.app/?article=us-tax-bracket-401k-retirement-updates-2027</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=us-tax-bracket-401k-retirement-updates-2027</guid>
+      <pubDate>Sun, 27 Dec 2026 02:15:00 GMT</pubDate>
+      <category>U.S. News</category>
+      <description>Annual inflation adjustments shift federal income tax thresholds, standard deductions, and retirement contribution caps—here is how U.S. workers can plan payroll withholding early.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/us_tax_retirement_1798375065652.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>U.S. Mortgage Rates and First-Time Homebuyer Assistance Programs Shaping the 2027 Market</title>
+      <link>https://klorix-blog.vercel.app/?article=us-mortgage-rates-first-time-homebuyer-programs-2027</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=us-mortgage-rates-first-time-homebuyer-programs-2027</guid>
+      <pubDate>Sat, 26 Dec 2026 22:40:00 GMT</pubDate>
+      <category>U.S. News</category>
+      <description>Inventory improvements in Sun Belt and Midwest metros, paired with state-backed down-payment grants, are reopening pathways for prepared first-time American homebuyers.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/us_mortgage_housing_1798375066320.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Defending Against AI Voice Scams and Identity Theft: A Practical U.S. Consumer Checklist</title>
+      <link>https://klorix-blog.vercel.app/?article=protect-against-ai-voice-scams-identity-theft-us</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=protect-against-ai-voice-scams-identity-theft-us</guid>
+      <pubDate>Sat, 26 Dec 2026 19:10:00 GMT</pubDate>
+      <category>Tech &amp; AI</category>
+      <description>Federal consumer agencies warn that cloned voice calls and spoofed bank alerts are rising fast—five simple safeguards protect families and older relatives immediately.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/us_voice_scam_safety_1798375245033.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>How American Small Businesses Are Using Practical AI Workflows to Save Hours Each Week</title>
+      <link>https://klorix-blog.vercel.app/?article=american-small-businesses-practical-ai-workflows</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=american-small-businesses-practical-ai-workflows</guid>
+      <pubDate>Sat, 26 Dec 2026 16:00:00 GMT</pubDate>
+      <category>Tech &amp; AI</category>
+      <description>From neighborhood bakeries to regional HVAC contractors, owners are skipping flashy hype and adopting targeted automation for scheduling, invoicing, and customer replies.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/us_smb_ai_tools_1798375065385.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>U.S. Hybrid &amp; Remote Job Market Trends: High-Demand Skills and Salary Shifts to Watch</title>
+      <link>https://klorix-blog.vercel.app/?article=us-hybrid-remote-job-market-skills-salary-trends</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=us-hybrid-remote-job-market-skills-salary-trends</guid>
+      <pubDate>Sat, 26 Dec 2026 12:30:00 GMT</pubDate>
+      <category>Business</category>
+      <description>Structured hybrid schedules now anchor corporate hiring across finance, healthcare, and software as employers prioritize measurable outcomes and cross-functional skills.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/us_remote_jobs_1798375205018.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Heat Pumps, Smart Thermostats, and Federal Tax Credits: Cutting Winter Utility Bills in America</title>
+      <link>https://klorix-blog.vercel.app/?article=heat-pumps-smart-thermostats-energy-tax-credits-us</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=heat-pumps-smart-thermostats-energy-tax-credits-us</guid>
+      <pubDate>Fri, 25 Dec 2026 21:15:00 GMT</pubDate>
+      <category>Science</category>
+      <description>Cold-climate electric heat pumps, attic air sealing, and utility rebates help American homeowners lower seasonal heating bills while improving year-round indoor comfort.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/us_home_energy_heatpump_1798375279973.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Evidence-Backed Sleep, Hydration, and Heart-Health Habits U.S. Cardiologists Prioritize</title>
+      <link>https://klorix-blog.vercel.app/?article=cardiologists-sleep-hydration-heart-health-habits</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=cardiologists-sleep-hydration-heart-health-habits</guid>
+      <pubDate>Fri, 25 Dec 2026 17:40:00 GMT</pubDate>
+      <category>Health</category>
+      <description>Large preventive medicine studies reinforce that consistent sleep windows, brisk daily walking, and modest sodium awareness outperform expensive wellness fads.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/us_heart_sleep_health_1798375282015.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>New Digital Border Rules: What U.S. Travelers Need to Know About ETIAS, UK ETA, and Biometric Gates</title>
+      <link>https://klorix-blog.vercel.app/?article=us-travelers-etias-uk-eta-biometric-border-rules</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=us-travelers-etias-uk-eta-biometric-border-rules</guid>
+      <pubDate>Fri, 25 Dec 2026 14:20:00 GMT</pubDate>
+      <category>World</category>
+      <description>Before flying across the Atlantic, American passport holders are navigating electronic travel authorizations, automated e-gates, and updated passport validity checks.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/travel_etias_uk_eta_1798375245176.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Trimming Monthly Streaming and Cable Bills: How U.S. Households Build Leaner Entertainment Bundles</title>
+      <link>https://klorix-blog.vercel.app/?article=trimming-monthly-streaming-cable-bills-us-guide</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=trimming-monthly-streaming-cable-bills-us-guide</guid>
+      <pubDate>Fri, 25 Dec 2026 10:45:00 GMT</pubDate>
+      <category>Entertainment</category>
+      <description>With average household subscription totals climbing every year, Americans are rotating apps seasonally, using free library streams, and auditing wireless perks to cut waste.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/us_streaming_bill_guide_1798375243588.jpg" medium="image" width="1200" height="675"/>
+    </item>
     <item>
       <title>ECB and Bank of England Signal Measured Rate Path as European Services Inflation Cools</title>
       <link>https://klorix-blog.vercel.app/?article=ecb-bank-of-england-2027-rate-outlook</link>
       <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=ecb-bank-of-england-2027-rate-outlook</guid>
       <pubDate>Thu, 24 Dec 2026 16:40:00 GMT</pubDate>
       <category>World</category>
-      <description>Policymakers in Frankfurt and London point to moderating wage settlements and steady consumer activity as European bond markets reprice 2027 rate expectations.</description>
+      <description>Policymakers in Frankfurt and London point to moderating wage settlements and steady consumer activity as European bond markets reprice 2027 interest-rate expectations.</description>
       <media:content url="https://klorix-blog.vercel.app/images/news_europe_central_bank_1798137056043.jpg" medium="image" width="1200" height="675"/>
     </item>
     <item>
@@ -78,6 +168,42 @@
       <category>Tech &amp; AI</category>
       <description>From Northern Virginia to Texas and Ohio, hyperscale operators are redesigning cooling architecture and signing direct clean-energy contracts to keep AI clusters online.</description>
       <media:content url="https://klorix-blog.vercel.app/images/news_ai_data_center_1798134240682.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Washington Advances New Trade &amp; Infrastructure Framework Focused on Allied Supply Chains</title>
+      <link>https://klorix-blog.vercel.app/?article=washington-advances-trade-infrastructure-framework</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=washington-advances-trade-infrastructure-framework</guid>
+      <pubDate>Thu, 24 Dec 2026 09:45:00 GMT</pubDate>
+      <category>Politics</category>
+      <description>Lawmakers on Capitol Hill outlined fresh incentives aimed at strengthening maritime ports, customs modernization, and bilateral resilience across the Atlantic and Pacific.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_capitol_diplomacy_1798134241853.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Global Freight Corridors Adapt as Automated Terminals Trim Container Dwell Times</title>
+      <link>https://klorix-blog.vercel.app/?article=global-freight-corridors-automated-terminals</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=global-freight-corridors-automated-terminals</guid>
+      <pubDate>Wed, 23 Dec 2026 18:20:00 GMT</pubDate>
+      <category>World</category>
+      <description>Major maritime hubs from Rotterdam to Long Beach are reporting faster vessel turnarounds after deploying predictive berth scheduling and electric gantry cranes.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_global_shipping_1798134243364.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Western States Add Record Grid-Scale Battery Capacity Alongside Desert Solar Arrays</title>
+      <link>https://klorix-blog.vercel.app/?article=western-states-record-grid-battery-capacity</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=western-states-record-grid-battery-capacity</guid>
+      <pubDate>Wed, 23 Dec 2026 14:10:00 GMT</pubDate>
+      <category>U.S. News</category>
+      <description>Utility engineers across California, Nevada, and Arizona are pairing photovoltaic fields with multi-hour storage banks to stabilize peak evening electricity demand.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_clean_energy_1798134242198.jpg" medium="image" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>American Research Labs Accelerate Rapid Genomic Screening for Early Disease Detection</title>
+      <link>https://klorix-blog.vercel.app/?article=american-labs-rapid-genomic-screening</link>
+      <guid isPermaLink="true">https://klorix-blog.vercel.app/?article=american-labs-rapid-genomic-screening</guid>
+      <pubDate>Wed, 23 Dec 2026 09:05:00 GMT</pubDate>
+      <category>Science</category>
+      <description>Boston and San Francisco medical centers report significant turnaround reductions using automated lab workflows and lower-cost sequencing optics.</description>
+      <media:content url="https://klorix-blog.vercel.app/images/news_science_lab_1798134242568.jpg" medium="image" width="1200" height="675"/>
     </item>
   </channel>
 </rss>
