@@ -34,7 +34,12 @@ import {
   isAdminEmail,
 } from '../lib/firebase';
 import { applySeoMetadata } from '../lib/seo';
-import { buildVisitEvent } from '../lib/analytics';
+import {
+  buildVisitEvent,
+  isAdminAnalyticsPath,
+  isOwnerBrowserExcluded,
+  setOwnerBrowserExcluded,
+} from '../lib/analytics';
 import {
   DEFAULT_ADS,
   DEFAULT_AUTOMATION,
@@ -429,6 +434,7 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (isAdmin && authReady) {
+      setOwnerBrowserExcluded(true);
       void refreshAdminData();
     }
   }, [isAdmin, authReady, refreshAdminData]);
@@ -462,8 +468,9 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
     return auth.currentUser.getIdToken();
   };
 
-  // Track real page view (local state + Firestore analytics_events)
+  // Track real public reader page views only (exclude owner/admin browsers and admin routes)
   const trackPageView = useCallback(async (path: string, articleTitle?: string) => {
+    if (isAdmin || isOwnerBrowserExcluded() || isAdminAnalyticsPath(path)) return;
     const payload = await buildVisitEvent(path, articleTitle);
     const localEvent: AnalyticsEvent = { id: `evt_${Date.now()}`, ...payload };
     setAnalyticsEvents((prev) => {
@@ -476,7 +483,7 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Quietly continue if Firestore rules are pending
     }
-  }, []);
+  }, [isAdmin]);
 
   // Mutations
   const saveArticle = async (
@@ -527,6 +534,7 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
   };
 
   const recordArticleView = async (article: Article) => {
+    if (isAdmin || isOwnerBrowserExcluded()) return;
     setArticles((prev) =>
       prev.map((a) => (a.id === article.id ? { ...a, views: (a.views || 0) + 1 } : a))
     );

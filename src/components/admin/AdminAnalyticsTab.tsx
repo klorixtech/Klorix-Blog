@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -12,6 +12,12 @@ import {
 } from 'recharts';
 import { RefreshCw } from 'lucide-react';
 import { useBlog } from '../../context/BlogContext';
+import {
+  getOrCreateSessionId,
+  isAdminAnalyticsPath,
+  isOwnerBrowserExcluded,
+  setOwnerBrowserExcluded,
+} from '../../lib/analytics';
 
 const DEVICE_COLORS: Record<string, string> = {
   Desktop: '#0F2942',
@@ -19,18 +25,44 @@ const DEVICE_COLORS: Record<string, string> = {
   Tablet: '#475569',
 };
 
+const HIDE_HOME_REGION_KEY = 'klorix_hide_owner_region';
+
 export function AdminAnalyticsTab() {
   const { analyticsEvents, articles, subscribers, refreshAdminData } = useBlog();
+  const [excludeMyBrowser, setExcludeMyBrowser] = useState<boolean>(() =>
+    isOwnerBrowserExcluded()
+  );
+  const [hideHomeCountry, setHideHomeCountry] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(HIDE_HOME_REGION_KEY);
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const currentSessionId = useMemo(() => getOrCreateSessionId(), []);
+
+  const filteredEvents = useMemo(() => {
+    return analyticsEvents.filter((ev) => {
+      if (isAdminAnalyticsPath(ev.path)) return false;
+      if (excludeMyBrowser && ev.sessionId === currentSessionId) return false;
+      if (hideHomeCountry && ev.country.toLowerCase() === 'bangladesh') return false;
+      return true;
+    });
+  }, [analyticsEvents, excludeMyBrowser, hideHomeCountry, currentSessionId]);
+
+  const hiddenCount = analyticsEvents.length - filteredEvents.length;
 
   const stats = useMemo(() => {
-    const uniqueSessions = new Set(analyticsEvents.map((e) => e.sessionId)).size;
+    const uniqueSessions = new Set(filteredEvents.map((e) => e.sessionId)).size;
     const totalArticleViews = articles.reduce((sum, a) => sum + (a.views || 0), 0);
 
     const byRegionMap = new Map<string, { label: string; country: string; count: number }>();
     const byDeviceMap = new Map<string, number>();
     const byBrowserMap = new Map<string, number>();
 
-    for (const ev of analyticsEvents) {
+    for (const ev of filteredEvents) {
       const regionKey = `${ev.country} — ${ev.region}`;
       const existing = byRegionMap.get(regionKey);
       if (existing) {
@@ -55,7 +87,7 @@ export function AdminAnalyticsTab() {
       .sort((a, b) => b.count - a.count);
 
     return {
-      totalEvents: analyticsEvents.length,
+      totalEvents: filteredEvents.length,
       uniqueSessions,
       totalArticleViews,
       publishedCount: articles.filter((a) => a.status === 'published').length,
@@ -64,12 +96,26 @@ export function AdminAnalyticsTab() {
       browsers,
       topRegion: regions[0]?.label || 'Waiting for visits',
     };
-  }, [analyticsEvents, articles]);
+  }, [filteredEvents, articles]);
 
   const topArticles = useMemo(
     () => [...articles].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 6),
     [articles]
   );
+
+  const handleToggleBrowser = (checked: boolean) => {
+    setExcludeMyBrowser(checked);
+    setOwnerBrowserExcluded(checked);
+  };
+
+  const handleToggleHomeCountry = (checked: boolean) => {
+    setHideHomeCountry(checked);
+    try {
+      localStorage.setItem(HIDE_HOME_REGION_KEY, checked ? '1' : '0');
+    } catch {
+      // ignore
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -79,7 +125,7 @@ export function AdminAnalyticsTab() {
             Traffic &amp; Audience Analytics
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Live page-view tracking across countries, U.S. regions, devices, and browsers.
+            Showing external reader traffic only{hiddenCount > 0 ? ` · ${hiddenCount} owner/admin visits hidden` : ''}.
           </p>
         </div>
         <button
@@ -90,6 +136,26 @@ export function AdminAnalyticsTab() {
           <RefreshCw className="w-3.5 h-3.5" />
           Refresh Data
         </button>
+      </div>
+
+      {/* Owner Traffic Exclusion Controls */}
+      <div className="bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-700 dark:text-slate-300">
+        <label className="inline-flex items-center gap-2 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={excludeMyBrowser}
+            onChange={(e) => handleToggleBrowser(e.target.checked)}
+          />
+          Exclude this browser &amp; admin account from tracking
+        </label>
+        <label className="inline-flex items-center gap-2 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={hideHomeCountry}
+            onChange={(e) => handleToggleHomeCountry(e.target.checked)}
+          />
+          Hide past Bangladesh (owner test) visits
+        </label>
       </div>
 
       {/* KPI Row */}
@@ -295,9 +361,9 @@ export function AdminAnalyticsTab() {
         <h3 className="font-serif text-lg font-bold text-[#0F1419] dark:text-white mb-4">
           Recent Visitor Activity
         </h3>
-        {analyticsEvents.length === 0 ? (
+        {filteredEvents.length === 0 ? (
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Visitor log populates automatically from real sessions. On Vercel, edge headers (x-vercel-ip-country, x-vercel-ip-city) deliver exact city and state accuracy.
+            Visitor log populates automatically from external reader sessions. Your own admin and excluded browser visits are hidden.
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -312,7 +378,7 @@ export function AdminAnalyticsTab() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E2E6EC] dark:divide-[#222C3A]">
-                {analyticsEvents.slice(0, 15).map((ev) => (
+                {filteredEvents.slice(0, 15).map((ev) => (
                   <tr key={ev.id}>
                     <td className="py-2 pr-3 font-mono tabular-nums text-slate-500 whitespace-nowrap">
                       {new Date(ev.timestamp).toLocaleTimeString('en-US', {

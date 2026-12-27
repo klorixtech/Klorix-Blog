@@ -1,5 +1,31 @@
 import { AnalyticsEvent } from '../types/blog';
 
+export const OWNER_EXCLUDE_KEY = 'klorix_exclude_owner_analytics';
+
+export function isOwnerBrowserExcluded(): boolean {
+  try {
+    return localStorage.getItem(OWNER_EXCLUDE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setOwnerBrowserExcluded(excluded: boolean): void {
+  try {
+    if (excluded) {
+      localStorage.setItem(OWNER_EXCLUDE_KEY, '1');
+    } else {
+      localStorage.removeItem(OWNER_EXCLUDE_KEY);
+    }
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+export function isAdminAnalyticsPath(path: string): boolean {
+  return /(?:^|[?&])view=admin(?:&|$)/i.test(path);
+}
+
 export function getOrCreateSessionId(): string {
   try {
     const key = 'klorix_session_id';
