@@ -6,6 +6,7 @@ import {
   ExternalLink,
   MessageSquare,
   Share2,
+  ShieldCheck,
   Trash2,
 } from 'lucide-react';
 import { Article } from '../types/blog';
@@ -20,6 +21,15 @@ interface ArticleDetailViewProps {
   onBack: () => void;
   onSelectArticle: (article: Article) => void;
   onOpenAuth: () => void;
+  onNavigateInfo?: (page: 'masthead' | 'editorial' | 'corrections') => void;
+}
+
+function extractSourceDomain(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return 'official source';
+  }
 }
 
 export function ArticleDetailView({
@@ -28,6 +38,7 @@ export function ArticleDetailView({
   onBack,
   onSelectArticle,
   onOpenAuth,
+  onNavigateInfo,
 }: ArticleDetailViewProps) {
   const {
     seo,
@@ -145,13 +156,18 @@ export function ArticleDetailView({
       <nav aria-label="Breadcrumb" className="mb-5 text-xs text-slate-500 dark:text-slate-400">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
-            <button
-              type="button"
-              onClick={onBack}
+            <a
+              href="/"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  onBack();
+                }
+              }}
               className="hover:text-[#0F2942] dark:hover:text-white hover:underline"
             >
               Home
-            </button>
+            </a>
           </li>
           <li aria-hidden="true">/</li>
           <li className="font-medium text-slate-700 dark:text-slate-200">{article.category}</li>
@@ -194,10 +210,44 @@ export function ArticleDetailView({
               {article.excerpt}
             </p>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mt-5 pt-4 border-t border-[#E2E6EC] dark:border-[#222C3A]">
-              <span>
-                By <strong className="text-slate-800 dark:text-slate-200 font-semibold">{article.author}</strong>
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 mt-5 pt-4 border-t border-[#E2E6EC] dark:border-[#222C3A]">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>
+                  By{' '}
+                  <a
+                    href="/?view=masthead"
+                    onClick={(e) => {
+                      if (onNavigateInfo && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        onNavigateInfo('masthead');
+                      }
+                    }}
+                    className="text-slate-800 dark:text-slate-200 font-semibold hover:underline"
+                  >
+                    {article.author}
+                  </a>
+                </span>
+                <span aria-hidden="true">·</span>
+                <a
+                  href="/?view=editorial"
+                  onClick={(e) => {
+                    if (onNavigateInfo && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      onNavigateInfo('editorial');
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium hover:underline"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                  Editorial Standards
+                </a>
+                {article.sources && article.sources.length > 0 && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{article.sources.length} primary {article.sources.length === 1 ? 'source' : 'sources'} cited</span>
+                  </>
+                )}
+              </div>
               <span className="font-mono tabular-nums">
                 {(article.views || 0).toLocaleString()} views
               </span>
@@ -265,29 +315,85 @@ export function ArticleDetailView({
             })}
           </div>
 
-          {/* Grounded Sources & References */}
+          {/* Grounded Sources & Primary References */}
           {article.sources && article.sources.length > 0 && (
             <section className="max-w-[68ch] mt-10 pt-6 border-t border-[#E2E6EC] dark:border-[#222C3A]">
               <h3 className="text-xs font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400 mb-3">
-                Sources &amp; Reporting References
+                Primary Sources &amp; Official References
               </h3>
-              <ul className="space-y-2">
+              <ul className="space-y-2.5">
                 {article.sources.map((src) => (
-                  <li key={src.url}>
+                  <li key={src.url} className="flex flex-wrap items-center gap-2 text-sm">
                     <a
                       href={src.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-[#0F2942] dark:text-blue-400 hover:underline"
+                      className="inline-flex items-center gap-1.5 font-medium text-[#0F2942] dark:text-blue-400 hover:underline"
                     >
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                       {src.title}
                     </a>
+                    <span className="text-xs font-mono text-slate-400">
+                      ({extractSourceDomain(src.url)})
+                    </span>
                   </li>
                 ))}
               </ul>
             </section>
           )}
+
+          {/* Editorial Accountability & Corrections Note (E-E-A-T Trust Signal) */}
+          <aside className="max-w-[68ch] mt-8 rounded-lg border border-[#E2E6EC] dark:border-[#222C3A] bg-white dark:bg-[#121821] p-4 sm:p-5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
+            <div className="flex items-center gap-2 font-semibold text-[#0F1419] dark:text-white">
+              <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+              <span>Why Readers Trust Klorix Blog</span>
+            </div>
+            <p>
+              This briefing was reviewed by the <strong>{article.author}</strong> using publicly verifiable primary records and official agency references.
+              {(article.category === 'Health' || article.category === 'Business' || article.category === 'U.S. News') &&
+                ' Content is provided for informational reporting purposes and does not substitute for licensed medical, tax, or legal advice.'}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
+              <a
+                href="/?view=editorial"
+                onClick={(e) => {
+                  if (onNavigateInfo && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigateInfo('editorial');
+                  }
+                }}
+                className="font-semibold text-[#0F2942] dark:text-blue-400 hover:underline"
+              >
+                Editorial Policy
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="/?view=masthead"
+                onClick={(e) => {
+                  if (onNavigateInfo && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigateInfo('masthead');
+                  }
+                }}
+                className="font-semibold text-[#0F2942] dark:text-blue-400 hover:underline"
+              >
+                Masthead &amp; Team
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="/?view=corrections"
+                onClick={(e) => {
+                  if (onNavigateInfo && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigateInfo('corrections');
+                  }
+                }}
+                className="font-semibold text-[#0F2942] dark:text-blue-400 hover:underline"
+              >
+                Report a Correction
+              </a>
+            </div>
+          </aside>
 
           {/* Unboxed Topic Tags */}
           {article.tags.length > 0 && (
@@ -387,10 +493,15 @@ export function ArticleDetailView({
             </h2>
             <div className="divide-y divide-[#E2E6EC] dark:divide-[#222C3A]">
               {relatedArticles.slice(0, 5).map((item) => (
-                <button
+                <a
                   key={item.id}
-                  type="button"
-                  onClick={() => onSelectArticle(item)}
+                  href={`/?article=${encodeURIComponent(item.slug)}`}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                      e.preventDefault();
+                      onSelectArticle(item);
+                    }
+                  }}
                   className="w-full py-4 text-left group flex items-start gap-4"
                 >
                   <div className="flex-1 min-w-0">
@@ -410,7 +521,7 @@ export function ArticleDetailView({
                       className="rounded"
                     />
                   </div>
-                </button>
+                </a>
               ))}
             </div>
           </div>

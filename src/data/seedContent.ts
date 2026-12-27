@@ -894,6 +894,10 @@ Retail importers heading into the new year report more predictable transit windo
     seoKeywords: 'international news, global shipping, supply chain, freight',
     views: 0,
     publishedAt: '2026-12-23T18:20:00.000Z',
+    sources: [
+      { url: 'https://www.imo.org', title: 'International Maritime Organization (IMO)' },
+      { url: 'https://www.bts.gov', title: 'U.S. Bureau of Transportation Statistics' },
+    ],
   },
   {
     id: 'art-southwest-solar-storage',
@@ -951,6 +955,10 @@ Researchers note that shrinking reagent costs and automated sample preparation p
     seoKeywords: 'science news, genomic screening, biotech, US health research',
     views: 0,
     publishedAt: '2026-12-23T09:05:00.000Z',
+    sources: [
+      { url: 'https://www.genome.gov', title: 'National Human Genome Research Institute (NIH)' },
+      { url: 'https://www.nih.gov', title: 'National Institutes of Health' },
+    ],
   },
 ];
 

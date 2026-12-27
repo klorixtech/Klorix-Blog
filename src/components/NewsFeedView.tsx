@@ -126,9 +126,14 @@ export function NewsFeedView({
       {/* Classic Broadsheet Edition Bar & Breaking Dispatch */}
       {!showSavedOnly && breakingArticle && (
         <div className="mb-6 border-y border-[#0F2942] dark:border-slate-600 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => onSelectArticle(breakingArticle)}
+          <a
+            href={`/?article=${encodeURIComponent(breakingArticle.slug)}`}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                e.preventDefault();
+                onSelectArticle(breakingArticle);
+              }
+            }}
             className="text-left flex items-center gap-3 min-w-0 group"
           >
             <span className="text-[11px] font-bold tracking-widest uppercase text-[#B91C1C] whitespace-nowrap shrink-0">
@@ -139,7 +144,7 @@ export function NewsFeedView({
               {breakingArticle.title}
             </span>
             <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
-          </button>
+          </a>
           <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
             NY{' '}
             {new Date().toLocaleTimeString('en-US', {
@@ -195,19 +200,26 @@ export function NewsFeedView({
             <nav className="space-y-0.5" aria-label="News categories">
               {NEWS_CATEGORIES.map((cat) => {
                 const active = !showSavedOnly && selectedCategory === cat;
+                const catHref =
+                  cat === 'Top Stories' ? '/' : `/?category=${encodeURIComponent(cat)}`;
                 return (
-                  <button
+                  <a
                     key={cat}
-                    type="button"
-                    onClick={() => onSelectCategory(cat)}
-                    className={`w-full text-left px-3 py-2 text-sm rounded-md transition-colors whitespace-nowrap ${
+                    href={catHref}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        onSelectCategory(cat);
+                      }
+                    }}
+                    className={`block w-full text-left px-3 py-2 text-sm rounded-md transition-colors whitespace-nowrap ${
                       active
                         ? 'font-semibold text-[#0F2942] dark:text-white bg-white dark:bg-[#121821] shadow-xs'
                         : 'text-slate-600 dark:text-slate-400 hover:text-[#0F2942] dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/50'
                     }`}
                   >
                     {cat}
-                  </button>
+                  </a>
                 );
               })}
             </nav>
@@ -279,9 +291,14 @@ export function NewsFeedView({
               {/* Tier 1: Lead Hero Story */}
               {leadArticle && (
                 <article className="group bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => onSelectArticle(leadArticle)}
+                  <a
+                    href={`/?article=${encodeURIComponent(leadArticle.slug)}`}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        onSelectArticle(leadArticle);
+                      }
+                    }}
                     className="w-full text-left block"
                   >
                     <EditorialImage
@@ -318,7 +335,7 @@ export function NewsFeedView({
                         {leadArticle.excerpt}
                       </p>
                     </div>
-                  </button>
+                  </a>
 
                   <div className="px-5 sm:px-7 py-3.5 border-t border-[#E2E6EC] dark:border-[#222C3A] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>{leadArticle.author}</span>
@@ -346,9 +363,14 @@ export function NewsFeedView({
                       key={item.id}
                       className="group bg-white dark:bg-[#121821] border border-[#E2E6EC] dark:border-[#222C3A] rounded-lg overflow-hidden flex flex-col"
                     >
-                      <button
-                        type="button"
-                        onClick={() => onSelectArticle(item)}
+                      <a
+                        href={`/?article=${encodeURIComponent(item.slug)}`}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                            e.preventDefault();
+                            onSelectArticle(item);
+                          }
+                        }}
                         className="text-left flex-1 flex flex-col"
                       >
                         <EditorialImage
@@ -374,7 +396,7 @@ export function NewsFeedView({
                             {item.excerpt}
                           </p>
                         </div>
-                      </button>
+                      </a>
                       <div className="px-5 py-3 border-t border-[#E2E6EC] dark:border-[#222C3A] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                         <span>{item.readTime}</span>
                         <button
@@ -410,9 +432,14 @@ export function NewsFeedView({
                         key={item.id}
                         className="py-5 flex flex-col sm:flex-row sm:items-start gap-5 group"
                       >
-                        <button
-                          type="button"
-                          onClick={() => onSelectArticle(item)}
+                        <a
+                          href={`/?article=${encodeURIComponent(item.slug)}`}
+                          onClick={(e) => {
+                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                              e.preventDefault();
+                              onSelectArticle(item);
+                            }
+                          }}
                           className="flex-1 text-left min-w-0 order-2 sm:order-1"
                         >
                           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -420,9 +447,9 @@ export function NewsFeedView({
                               {item.category}
                             </span>
                             <span aria-hidden="true">·</span>
-                            <span className="font-mono tabular-nums">
+                            <time dateTime={item.publishedAt} className="font-mono tabular-nums">
                               {formatShortDate(item.publishedAt)}
-                            </span>
+                            </time>
                             <span aria-hidden="true">·</span>
                             <span>{item.readTime}</span>
                           </div>
@@ -435,12 +462,17 @@ export function NewsFeedView({
                           <div className="text-xs text-slate-500 dark:text-slate-400 mt-2.5">
                             {item.author}
                           </div>
-                        </button>
+                        </a>
 
-                        <button
-                          type="button"
-                          onClick={() => onSelectArticle(item)}
-                          className="w-full sm:w-44 shrink-0 order-1 sm:order-2"
+                        <a
+                          href={`/?article=${encodeURIComponent(item.slug)}`}
+                          onClick={(e) => {
+                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                              e.preventDefault();
+                              onSelectArticle(item);
+                            }
+                          }}
+                          className="w-full sm:w-44 shrink-0 order-1 sm:order-2 block"
                         >
                           <EditorialImage
                             src={item.coverImage}
@@ -449,7 +481,7 @@ export function NewsFeedView({
                             aspectClass="aspect-[4/3]"
                             className="rounded-md"
                           />
-                        </button>
+                        </a>
                       </article>
                     ))}
                   </div>
@@ -469,9 +501,14 @@ export function NewsFeedView({
             <ol className="divide-y divide-[#E2E6EC] dark:divide-[#222C3A]">
               {trending.map((item, idx) => (
                 <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectArticle(item)}
+                  <a
+                    href={`/?article=${encodeURIComponent(item.slug)}`}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                        e.preventDefault();
+                        onSelectArticle(item);
+                      }
+                    }}
                     className="w-full py-3.5 text-left flex items-start gap-3.5 group"
                   >
                     <span className="font-serif text-xl font-bold text-slate-300 dark:text-slate-600 tabular-nums leading-none mt-0.5">
@@ -485,7 +522,7 @@ export function NewsFeedView({
                         {item.title}
                       </h3>
                     </div>
-                  </button>
+                  </a>
                 </li>
               ))}
             </ol>

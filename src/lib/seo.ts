@@ -4,6 +4,7 @@ export interface SeoPageContext {
   view?: string;
   category?: NewsCategory;
   videos?: VideoBriefing[];
+  articles?: Article[];
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -228,6 +229,7 @@ export function applySeoMetadata(
   upsertMeta('property', 'og:url', canonical);
   if (ogImage) {
     upsertMeta('property', 'og:image', ogImage);
+    upsertMeta('property', 'og:image:type', 'image/jpeg');
     upsertMeta('property', 'og:image:width', '1200');
     upsertMeta('property', 'og:image:height', '675');
     upsertMeta('name', 'twitter:image', ogImage);
@@ -260,7 +262,17 @@ export function applySeoMetadata(
     publishingPrinciples: `${baseUrl}/?view=editorial`,
     correctionsPolicy: `${baseUrl}/?view=corrections`,
     ethicsPolicy: `${baseUrl}/?view=editorial`,
+    diversityPolicy: `${baseUrl}/?view=editorial`,
+    ownershipFundingInfo: `${baseUrl}/?view=masthead`,
     masthead: `${baseUrl}/?view=masthead`,
+    knowsAbout: [
+      'U.S. Economy & Personal Finance',
+      'Federal Reserve & European Central Bank',
+      'Technology, AI Governance & Cybersecurity',
+      'Housing, Mortgages & Retirement Planning',
+      'Healthcare, Science & Energy Policy',
+      'Global Trade & Travel Regulations',
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'editorial',
@@ -301,6 +313,10 @@ export function applySeoMetadata(
           },
           articleSection: article.category,
           keywords,
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: ['h1', '.article-dropcap'],
+          },
           ...(article.sources && article.sources.length > 0
             ? { citation: article.sources.map((s) => s.url) }
             : {}),
@@ -354,6 +370,28 @@ export function applySeoMetadata(
     return;
   }
 
+  const publishedFeed = (ctx?.articles || []).filter((a) => a.status === 'published');
+  const itemListNodes =
+    publishedFeed.length > 0 && (!ctx?.view || ctx.view === 'news')
+      ? [
+          {
+            '@type': 'ItemList',
+            name:
+              ctx?.category && ctx.category !== 'Top Stories'
+                ? `${siteName} — ${ctx.category}`
+                : `${siteName} — Latest Reports`,
+            itemListOrder: 'https://schema.org/ItemListOrderDescending',
+            numberOfItems: Math.min(25, publishedFeed.length),
+            itemListElement: publishedFeed.slice(0, 25).map((a, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              url: `${baseUrl}/?article=${encodeURIComponent(a.slug)}`,
+              name: a.title,
+            })),
+          },
+        ]
+      : [];
+
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -371,6 +409,7 @@ export function applySeoMetadata(
           'query-input': 'required name=search_term_string',
         },
       },
+      ...itemListNodes,
     ],
   };
   scriptEl.textContent = JSON.stringify(schema);

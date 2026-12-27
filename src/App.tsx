@@ -77,8 +77,8 @@ function KlorixShell() {
       setSelectedCategory(cat);
     }
 
-    // Track initial visit if not deep-linked to an article
-    if (!slug) {
+    // Track initial public visit (exclude admin dashboard & deep-linked articles tracked inside ArticleDetailView)
+    if (!slug && view !== 'admin') {
       void trackPageView(window.location.pathname + window.location.search);
     }
   }, [trackPageView]);
@@ -115,8 +115,9 @@ function KlorixShell() {
       view: activeView,
       category: selectedCategory,
       videos,
+      articles,
     });
-  }, [seo, branding, activeView, selectedCategory, activeArticle, videos]);
+  }, [seo, branding, activeView, selectedCategory, activeArticle, videos, articles]);
 
   const navigate = (view: AppView) => {
     if (view === 'admin' && !isAdmin) return;
@@ -282,6 +283,7 @@ function KlorixShell() {
             onBack={() => navigate('news')}
             onSelectArticle={openArticle}
             onOpenAuth={() => setAuthOpen(true)}
+            onNavigateInfo={(p) => navigate(p)}
           />
         ) : (
           <NewsFeedView
