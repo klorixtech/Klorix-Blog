@@ -54,21 +54,24 @@ function isSafeContainerId(id?: string): id is string {
  * Guarded by script[data-adsterra-social-bar] so React StrictMode never duplicates it.
  */
 export function AdsterraSocialBar({ disabled = false }: { disabled?: boolean }) {
-  const { ads } = useBlog();
+  const { ads, isAdmin, authReady } = useBlog();
   const useAdsterra = ads.network === 'adsterra' || ads.network === 'both';
   const scriptSrc = ads.adsterraSocialBarSrc?.trim() || '';
-  const shouldLoad = !disabled && ads.adsEnabled && useAdsterra && isSafeHttpsUrl(scriptSrc);
+  const shouldLoad =
+    !disabled &&
+    authReady &&
+    !isAdmin &&
+    ads.adsEnabled &&
+    useAdsterra &&
+    isSafeHttpsUrl(scriptSrc);
 
   useEffect(() => {
     const selector = 'script[data-adsterra-social-bar="true"]';
     const existing = document.querySelector(selector);
 
-    if (disabled) {
-      // Third-party Social Bar scripts attach floating DOM widgets outside React.
-      // If one was already loaded earlier in this tab, perform a clean reload into /?view=admin.
+    if (disabled || isAdmin) {
       if (existing) {
         existing.remove();
-        window.location.replace('/?view=admin');
       }
       return;
     }
@@ -81,7 +84,7 @@ export function AdsterraSocialBar({ disabled = false }: { disabled?: boolean }) 
     script.async = true;
     script.src = scriptSrc;
     document.body.appendChild(script);
-  }, [disabled, shouldLoad, scriptSrc]);
+  }, [disabled, isAdmin, shouldLoad, scriptSrc]);
 
   return null;
 }

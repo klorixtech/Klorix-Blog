@@ -47,37 +47,40 @@ function KlorixShell() {
     branding,
   } = useBlog();
 
-  const [activeView, setActiveView] = useState<AppView>('news');
-  const [selectedCategory, setSelectedCategory] = useState<NewsCategory>('Top Stories');
-  const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(null);
-  const [initialSearchQuery, setInitialSearchQuery] = useState<string>('');
+  const getInitialParams = () => {
+    if (typeof window === 'undefined') return new URLSearchParams();
+    return new URLSearchParams(window.location.search);
+  };
+
+  const [activeView, setActiveView] = useState<AppView>(() => {
+    const params = getInitialParams();
+    if (params.get('article')) return 'news';
+    const view = params.get('view') as AppView | null;
+    return view && ALL_VIEWS.includes(view) ? view : 'news';
+  });
+  const [selectedCategory, setSelectedCategory] = useState<NewsCategory>(() => {
+    const cat = getInitialParams().get('category') as NewsCategory | null;
+    return cat && NEWS_CATEGORIES.includes(cat) ? cat : 'Top Stories';
+  });
+  const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(() => {
+    return getInitialParams().get('article');
+  });
+  const [initialSearchQuery, setInitialSearchQuery] = useState<string>(() => {
+    return getInitialParams().get('q') || '';
+  });
   const [activeVideo, setActiveVideo] = useState<VideoBriefing | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const prevAdminRef = useRef<boolean>(false);
+  const trackedInitialViewRef = useRef<boolean>(false);
 
-  // Hydrate initial view from URL query params for SEO-friendly shareable links
+  // Track initial public visit once (exclude admin dashboard & deep-linked articles tracked inside ArticleDetailView)
   useEffect(() => {
+    if (trackedInitialViewRef.current) return;
+    trackedInitialViewRef.current = true;
     const params = new URLSearchParams(window.location.search);
     const slug = params.get('article');
-    const cat = params.get('category') as NewsCategory | null;
-    const view = params.get('view') as AppView | null;
-    const q = params.get('q');
-
-    if (q) {
-      setInitialSearchQuery(q);
-    }
-    if (slug) {
-      setSelectedArticleSlug(slug);
-      setActiveView('news');
-    } else if (view && ALL_VIEWS.includes(view)) {
-      setActiveView(view);
-    }
-    if (cat && NEWS_CATEGORIES.includes(cat)) {
-      setSelectedCategory(cat);
-    }
-
-    // Track initial public visit (exclude admin dashboard & deep-linked articles tracked inside ArticleDetailView)
+    const view = params.get('view');
     if (!slug && view !== 'admin') {
       void trackPageView(window.location.pathname + window.location.search);
     }
