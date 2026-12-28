@@ -2,6 +2,116 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://klorix-blog.vercel.app/?article=how-much-emergency-fund-us-households-need-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T06:15:00.000Z</news:publication_date>
+      <news:title>How Much Emergency Fund Do U.S. Households Really Need? A 3-to-6-Month Cash Target Breakdown</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=rising-us-homeowners-insurance-costs-savings-guide</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T04:50:00.000Z</news:publication_date>
+      <news:title>Rising U.S. Homeowners Insurance Costs: Inspection Credits, Roof Upgrades &amp; Deductible Strategies</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=roth-ira-vs-traditional-ira-2027-tax-comparison</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T03:20:00.000Z</news:publication_date>
+      <news:title>Roth IRA vs. Traditional IRA in 2027: Comparing Upfront Tax Breaks Against Tax-Free Retirement Growth</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=real-id-passport-renewal-us-domestic-airport-guide</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T01:45:00.000Z</news:publication_date>
+      <news:title>REAL ID, Passport Renewals &amp; Airport Checks: What U.S. Flyers Need Before Domestic Trips</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=hybrid-heat-pump-water-heaters-home-battery-savings</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T00:15:00.000Z</news:publication_date>
+      <news:title>Hybrid Heat-Pump Water Heaters &amp; Home Battery Backups: Cutting Peak Electricity Use in America</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=annual-blood-work-explained-cholesterol-a1c-vitamin-d</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T22:50:00.000Z</news:publication_date>
+      <news:title>Routine Annual Blood Work Explained: Cholesterol, A1C, Vitamin D &amp; Preventive Screenings in the U.S.</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=529-college-savings-plans-fafsa-financial-aid-guide</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T21:20:00.000Z</news:publication_date>
+      <news:title>529 College Savings Plans &amp; FAFSA Timing: How American Families Lower Out-of-Pocket Tuition Bills</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=prepaid-mvno-cell-phone-plans-us-savings-guide</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T19:50:00.000Z</news:publication_date>
+      <news:title>Switching to Prepaid &amp; MVNO Cell Plans in the U.S.: Network Priority, eSIMs &amp; Monthly Savings</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=3-2-1-backup-rule-family-photos-files-guide</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T18:25:00.000Z</news:publication_date>
+      <news:title>The 3-2-1 Backup Rule for Family Photos &amp; Important Files: Practical Cloud and Local Drive Options</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=scenic-us-road-trips-amtrak-rail-weekend-getaways-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Klorix Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T17:10:00.000Z</news:publication_date>
+      <news:title>Classic Scenic U.S. Road Trips &amp; Amtrak Rail Routes Offering Smarter Weekend Getaways in 2027</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://klorix-blog.vercel.app/?article=raise-credit-score-2027-utilization-free-report-guide</loc>
     <news:news>
       <news:publication>

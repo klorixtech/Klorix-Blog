@@ -3,111 +3,211 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://klorix-blog.vercel.app/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=U.S.+News</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=World</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Business</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Tech+%26+AI</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Politics</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Science</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Health</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?category=Entertainment</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=videos</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=about</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=masthead</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=editorial</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=corrections</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=contact</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=privacy</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=terms</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?view=cookies</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=how-much-emergency-fund-us-households-need-2027</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/us_emergency_fund_calc_1798440959736.jpg</image:loc>
+      <image:title>How Much Emergency Fund Do U.S. Households Really Need? A 3-to-6-Month Cash Target Breakdown</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=rising-us-homeowners-insurance-costs-savings-guide</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/us_home_insurance_tips_1798441050311.jpg</image:loc>
+      <image:title>Rising U.S. Homeowners Insurance Costs: Inspection Credits, Roof Upgrades &amp; Deductible Strategies</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=roth-ira-vs-traditional-ira-2027-tax-comparison</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/us_roth_vs_traditional_ira_1798440958656.jpg</image:loc>
+      <image:title>Roth IRA vs. Traditional IRA in 2027: Comparing Upfront Tax Breaks Against Tax-Free Retirement Growth</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=real-id-passport-renewal-us-domestic-airport-guide</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/us_real_id_passport_travel_1798440960731.jpg</image:loc>
+      <image:title>REAL ID, Passport Renewals &amp; Airport Checks: What U.S. Flyers Need Before Domestic Trips</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=hybrid-heat-pump-water-heaters-home-battery-savings</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/us_water_heater_solar_home_1798440963380.jpg</image:loc>
+      <image:title>Hybrid Heat-Pump Water Heaters &amp; Home Battery Backups: Cutting Peak Electricity Use in America</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=annual-blood-work-explained-cholesterol-a1c-vitamin-d</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/us_vitamin_blood_checkup_1798441499811.jpg</image:loc>
+      <image:title>Routine Annual Blood Work Explained: Cholesterol, A1C, Vitamin D &amp; Preventive Screenings in the U.S.</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=529-college-savings-plans-fafsa-financial-aid-guide</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/us_college_fafsa_529_1798441098507.jpg</image:loc>
+      <image:title>529 College Savings Plans &amp; FAFSA Timing: How American Families Lower Out-of-Pocket Tuition Bills</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=prepaid-mvno-cell-phone-plans-us-savings-guide</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/us_phone_plan_savings_1798441097735.jpg</image:loc>
+      <image:title>Switching to Prepaid &amp; MVNO Cell Plans in the U.S.: Network Priority, eSIMs &amp; Monthly Savings</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=3-2-1-backup-rule-family-photos-files-guide</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/us_backup_cloud_photos_1798441099512.jpg</image:loc>
+      <image:title>The 3-2-1 Backup Rule for Family Photos &amp; Important Files: Practical Cloud and Local Drive Options</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://klorix-blog.vercel.app/?article=scenic-us-road-trips-amtrak-rail-weekend-getaways-2027</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://klorix-blog.vercel.app/images/us_best_road_trips_2027_1798441096591.jpg</image:loc>
+      <image:title>Classic Scenic U.S. Road Trips &amp; Amtrak Rail Routes Offering Smarter Weekend Getaways in 2027</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://klorix-blog.vercel.app/?article=raise-credit-score-2027-utilization-free-report-guide</loc>

@@ -325,7 +325,7 @@ export function BlogProvider({ children }: { children: React.ReactNode }) {
               collection(db, 'posts'),
               where('status', '==', 'published'),
               orderBy('publishedAt', 'desc'),
-              limit(40)
+              limit(100)
             )
           ),
           getDocs(query(collection(db, 'videos'), orderBy('publishedAt', 'desc'), limit(24))),

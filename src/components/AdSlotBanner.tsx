@@ -60,9 +60,20 @@ export function AdsterraSocialBar({ disabled = false }: { disabled?: boolean }) 
   const shouldLoad = !disabled && ads.adsEnabled && useAdsterra && isSafeHttpsUrl(scriptSrc);
 
   useEffect(() => {
-    if (!shouldLoad) return;
     const selector = 'script[data-adsterra-social-bar="true"]';
-    if (document.querySelector(selector)) return;
+    const existing = document.querySelector(selector);
+
+    if (disabled) {
+      // Third-party Social Bar scripts attach floating DOM widgets outside React.
+      // If one was already loaded earlier in this tab, perform a clean reload into /?view=admin.
+      if (existing) {
+        existing.remove();
+        window.location.replace('/?view=admin');
+      }
+      return;
+    }
+
+    if (!shouldLoad || existing) return;
 
     const script = document.createElement('script');
     script.setAttribute('data-cfasync', 'false');
@@ -70,7 +81,7 @@ export function AdsterraSocialBar({ disabled = false }: { disabled?: boolean }) 
     script.async = true;
     script.src = scriptSrc;
     document.body.appendChild(script);
-  }, [shouldLoad, scriptSrc]);
+  }, [disabled, shouldLoad, scriptSrc]);
 
   return null;
 }
